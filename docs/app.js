@@ -849,7 +849,7 @@
     const fx = window.KinetixFX;
     const vars = { ...(fx?.themes[custPreset.value || 'titanium'] || {}), '--kx-r': custRadius.value || '8px', '--kx-bw': custBorder.value || '1px' };
     if (!custFx.checked) vars['--kx-fx'] = '0';
-    const css = `:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
+    const css = `:root {\n${Object.entries(vars).filter(([, v]) => v != null).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
     copyText(css, e.currentTarget);
     if (custSaid) custSaid.textContent = 'CSS tokens copied';
   });

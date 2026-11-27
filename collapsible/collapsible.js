@@ -207,7 +207,7 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let calm = reduce.matches; reduce.addEventListener?.('change', (e) => { calm = e.matches; });
 const themes = {
-  titanium: {},
+  titanium: { '--kx-pri': null, '--kx-acc': null, '--kx-soft': null, '--kx-glow': null, '--kx-on-pri': null },
   emerald: { '--kx-pri': '#047857', '--kx-acc': '#0f766e', '--kx-soft': '#a7f3d0', '--kx-glow': '#34d399', '--kx-on-pri': '#ffffff' },
   amber: { '--kx-pri': '#b45309', '--kx-acc': '#b45309', '--kx-soft': '#fde68a', '--kx-glow': '#fbbf24', '--kx-on-pri': '#ffffff' },
   violet: { '--kx-pri': '#5b21b6', '--kx-acc': '#6d28d9', '--kx-soft': '#ddd6fe', '--kx-glow': '#a78bfa', '--kx-on-pri': '#ffffff' },
