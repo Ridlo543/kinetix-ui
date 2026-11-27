@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Sidebar</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(760px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; gap: 20px; padding: 32px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sidebar</h1>
+  <p class="sub">Collapsible app navigation shell with spring icon rail, mobile drawer fallback, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-sidebar id="el" label="Workspace navigation" collapsible="icon" open style="--kx-sidebar-height:320px">
+      <div slot="header">Kinetix Cloud</div>
+      <menu label="Platform">
+        <option value="overview" icon="grid" selected>Overview</option>
+        <option value="nodes" icon="server" badge="12">Cluster Nodes</option>
+        <option value="logs" icon="terminal">Telemetry Logs</option>
+      </menu>
+      <menu label="Settings">
+        <option value="tokens" icon="key">API Tokens</option>
+        <option value="limits" icon="sliders">Rate Limits</option>
+      </menu>
+      <div slot="footer">v2.4 · EU-West</div>
+      <div>
+        <strong id="view-title">Overview</strong>
+        <p style="color:var(--mute);margin:6px 0 0">Click the top-left toggle or drag rail to collapse to icon mode. On narrow screens (&lt;560px), it switches to a slide-over drawer.</p>
+      </div>
+    </kinetix-sidebar>
+  </div>
+  <p class="hint">Toggle the sidebar rail, switch items, or navigate with ArrowUp/ArrowDown.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="sidebar.js"></script>
+<script>
+const el = document.getElementById('el'), title = document.getElementById('view-title'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:select', (e) => { title.textContent = e.detail.label; say(`selected: ${e.detail.group} / ${e.detail.value}`); });
+el.addEventListener('kinetix:toggle', (e) => say(`sidebar: ${e.detail.open ? 'expanded' : 'collapsed'}`));
+</script>
+</body>
+</html>

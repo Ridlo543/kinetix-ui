@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-label="Smiling Cyan Robot Mascot">
+  <defs>
+    <clipPath id="robot-visor-clip">
+      <path d="M200 50 C256 50 282 68 282 112 C282 156 256 174 200 174 C144 174 118 156 118 112 C118 68 144 50 200 50 Z"/>
+    </clipPath>
+    <clipPath id="robot-head-clip">
+      <path d="M200 28 C282 28 324 56 324 112 C324 168 282 196 200 196 C118 196 76 168 76 112 C76 56 118 28 200 28 Z"/>
+    </clipPath>
+    <clipPath id="robot-torso-clip">
+      <path d="M200 204 C252 204 282 228 284 278 C286 332 254 368 200 368 C146 368 114 332 116 278 C118 228 148 204 200 204 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Grounded two-tone cel shadow (no blur) -->
+  <g id="robot-shadow">
+    <ellipse cx="200" cy="394" rx="76" ry="13" fill="#e6e4fb"/>
+    <ellipse cx="200" cy="394" rx="48" ry="7.5" fill="#b8b3ff"/>
+  </g>
+
+  <g id="robot-body">
+    <!-- Left Arm (curved organic silhouette tucked under curved shoulder cuff) -->
+    <g id="robot-arm-l">
+      <g id="robot-hand-l">
+        <path d="M114 250 C102 244 86 250 80 266 C78 282 72 304 64 324 A15.5 15.5 0 0 0 93 335 C101 315 110 294 118 276 C121 264 120 254 114 250 Z"
+              fill="var(--robot-shell, #f4f7ff)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M104 278 C98 298 92 316 86 332 C81 342 72 347 63 346 C74 354 89 350 96 334 C103 316 110 296 115 278 Z"
+              fill="var(--robot-shade, #ccd2ff)"/>
+      </g>
+      <path d="M126 216 C98 216 80 234 73 262 C86 273 104 277 117 273 C123 256 127 236 126 216 Z"
+            fill="var(--robot-cobalt, #2442e8)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M91 226 C96 242 100 258 102 272" fill="none" stroke="var(--robot-shell, #f4f7ff)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M104 220 C108 238 111 256 112 271" fill="none" stroke="var(--robot-shell, #f4f7ff)" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Arm (curved organic silhouette tucked under curved shoulder cuff) -->
+    <g id="robot-arm-r">
+      <g id="robot-hand-r">
+        <path d="M286 250 C298 244 314 250 320 266 C322 282 328 304 336 324 A15.5 15.5 0 0 1 307 335 C299 315 290 294 282 276 C279 264 280 254 286 250 Z"
+              fill="var(--robot-shell, #f4f7ff)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M296 278 C302 298 308 316 314 332 C319 342 328 347 337 346 C326 354 311 350 304 334 C297 316 290 296 285 278 Z"
+              fill="var(--robot-shade, #ccd2ff)"/>
+      </g>
+      <path d="M274 216 C302 216 320 234 327 262 C314 273 296 277 283 273 C277 256 273 236 274 216 Z"
+            fill="var(--robot-cobalt, #2442e8)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M309 226 C304 242 300 258 298 272" fill="none" stroke="var(--robot-shell, #f4f7ff)" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M296 220 C292 238 289 256 288 271" fill="none" stroke="var(--robot-shell, #f4f7ff)" stroke-width="3.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Neck Collar -->
+    <g id="robot-neck">
+      <path d="M162 188 Q200 193 238 188 C242 196 241 206 235 210 Q200 215 165 210 C159 206 158 196 162 188 Z"
+            fill="var(--robot-cobalt, #2442e8)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Torso & Chest Core -->
+    <g id="robot-torso">
+      <g clip-path="url(#robot-torso-clip)">
+        <rect x="100" y="196" width="200" height="180" fill="var(--robot-shell, #f4f7ff)"/>
+        <path d="M272 220 C286 272 270 336 212 356 C172 370 132 354 114 330 L114 376 L294 376 L294 220 Z"
+              fill="var(--robot-shade, #ccd2ff)"/>
+        <path d="M136 224 C154 212 182 210 206 212" fill="none" stroke="var(--robot-hi, #ffffff)" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      </g>
+      <path d="M200 204 C252 204 282 228 284 278 C286 332 254 368 200 368 C146 368 114 332 116 278 C118 228 148 204 200 204 Z"
+            fill="none" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2"/>
+      <g id="robot-core">
+        <circle cx="200" cy="268" r="35" fill="var(--robot-cobalt, #1e40ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="3"/>
+        <circle cx="200" cy="268" r="29" fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="2" stroke-dasharray="26 19.55" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="200" cy="268" r="21.5" fill="var(--robot-cyan, #00f0ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="2.4"/>
+        <circle cx="200" cy="268" r="10.5" fill="var(--robot-shell, #eef4ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="2.2"/>
+      </g>
+    </g>
+
+    <!-- Head Group -->
+    <g id="robot-head-group">
+      <g id="robot-ear-l">
+        <path d="M73 74 C70 50 76 34 79.8 25 A6.2 6.2 0 0 1 92.2 25 C95 36 98 52 95 72 Z"
+              fill="var(--robot-cobalt, #1e40ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="86" cy="25" r="4.2" fill="var(--robot-cyan, #00f0ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="1.8"/>
+        <path d="M92 68 C62 70 54 88 54 112 C54 136 62 154 92 156 Z"
+              fill="var(--robot-cobalt, #1e40ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M81 72 C70 92 70 132 81 152" fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="6.5" stroke-linecap="round"/>
+        <rect x="60" y="98" width="4.5" height="6" rx="2" fill="var(--robot-shell, #eef4ff)"/>
+        <rect x="60" y="108" width="4.5" height="8" rx="2" fill="var(--robot-cyan, #00f0ff)"/>
+        <rect x="60" y="120" width="4.5" height="6" rx="2" fill="var(--robot-shell, #eef4ff)"/>
+      </g>
+
+      <g id="robot-ear-r">
+        <path d="M327 74 C330 50 324 34 320.2 25 A6.2 6.2 0 0 0 307.8 25 C305 36 302 52 305 72 Z"
+              fill="var(--robot-cobalt, #1e40ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="314" cy="25" r="4.2" fill="var(--robot-cyan, #00f0ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="1.8"/>
+        <path d="M308 68 C338 70 346 88 346 112 C346 136 338 154 308 156 Z"
+              fill="var(--robot-cobalt, #1e40ff)" stroke="var(--robot-ink, #0b1224)" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M319 72 C330 92 330 132 319 152" fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="6.5" stroke-linecap="round"/>
+        <rect x="335.5" y="98" width="4.5" height="6" rx="2" fill="var(--robot-shell, #eef4ff)"/>
+        <rect x="335.5" y="108" width="4.5" height="8" rx="2" fill="var(--robot-cyan, #00f0ff)"/>
+        <rect x="335.5" y="120" width="4.5" height="6" rx="2" fill="var(--robot-shell, #eef4ff)"/>
+      </g>
+      <g id="robot-head-shell">
+        <g clip-path="url(#robot-head-clip)">
+          <rect x="70" y="20" width="260" height="184" fill="var(--robot-shell, #f4f7ff)"/>
+          <path d="M312 52 C320 112 294 168 222 184 C166 196 110 180 82 154 L82 204 L330 204 L330 52 Z"
+                fill="var(--robot-shade, #ccd2ff)"/>
+          <path d="M114 44 C140 34 178 32 214 34" fill="none" stroke="var(--robot-hi, #ffffff)" stroke-width="5.5" stroke-linecap="round" opacity="0.9"/>
+        </g>
+        <path d="M200 28 C282 28 324 56 324 112 C324 168 282 196 200 196 C118 196 76 168 76 112 C76 56 118 28 200 28 Z"
+              fill="none" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3.2"/>
+      </g>
+
+      <g id="robot-visor-group">
+        <path d="M200 50 C256 50 282 68 282 112 C282 156 256 174 200 174 C144 174 118 156 118 112 C118 68 144 50 200 50 Z"
+              fill="var(--robot-visor, #14162b)" stroke="var(--robot-ink, #1d1a4a)" stroke-width="3"/>
+        <g clip-path="url(#robot-visor-clip)">
+          <path d="M120 82 H280 M120 112 H280 M120 142 H280 M160 52 V172 M200 52 V172 M240 52 V172" fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="0.8" opacity="0.12"/>
+          <path d="M112 78 L186 42 L214 42 L112 104 Z" fill="#ffffff" opacity="0.08"/>
+          <path d="M130 76 V64 H144 M270 76 V64 H256 M130 148 V160 H144 M270 148 V160 H256" fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+          <g id="robot-face">
+            <ellipse cx="160" cy="100" rx="16" ry="16.5" fill="var(--robot-cyan, #00f0ff)"/>
+            <circle cx="154" cy="93" r="4.5" fill="#ffffff" opacity="0.85"/>
+            <ellipse cx="240" cy="100" rx="16" ry="16.5" fill="var(--robot-cyan, #00f0ff)"/>
+            <circle cx="234" cy="93" r="4.5" fill="#ffffff" opacity="0.85"/>
+            <path d="M178 130 Q200 152 222 130"
+                  fill="none" stroke="var(--robot-cyan, #00f0ff)" stroke-width="9" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

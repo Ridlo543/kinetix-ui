@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Gauge</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; min-height: 260px; padding: 40px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+  .drive { display: flex; align-items: center; gap: 10px; margin: 14px 4px 0; color: var(--mute); font-size: 13px; } .drive input { flex: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gauge</h1>
+  <p class="sub">A radial telemetry meter with spring needle, threshold alerts, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-gauge id="el" value="64" label="Core Load"></kinetix-gauge>
+  </div>
+  <p class="hint">Click the gauge to ping it, or drag the slider below past 75% (warn) and 90% (crit).</p>
+  <label class="drive">Load <input id="drv" type="range" min="0" max="100" value="64"></label>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="gauge.js"></script>
+<script>
+const el = document.getElementById('el'), drv = document.getElementById('drv'), say = (t) => { document.querySelector('.said').textContent = t; };
+drv.addEventListener('input', () => { el.value = drv.value; });
+el.addEventListener('kinetix:threshold', (e) => say(`threshold: ${e.detail.zone} (${e.detail.value}%)`));
+el.addEventListener('kinetix:ping', (e) => say(`ping: ${e.detail.value}% (${e.detail.zone})`));
+</script>
+</body>
+</html>

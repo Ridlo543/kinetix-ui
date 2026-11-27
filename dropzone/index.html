@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Dropzone</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; gap: 16px; min-height: 220px; padding: 32px 0; align-content: center; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dropzone</h1>
+  <p class="sub">Form-associated drag-and-drop file picker with type/size validation, spring lift, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-dropzone id="el" name="assets" accept=".png,.jpg,.svg,.json" multiple max-files="4" max-size="2097152" label="Drop assets here or click to browse" hint="PNG, JPG, SVG, or JSON up to 2 MB (max 4 files)"></kinetix-dropzone>
+  </div>
+  <p class="hint">Drag files onto the zone, click to browse, or press Enter/Space when focused.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="dropzone.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('change', (e) => say(`files: ${e.detail.files.map((f) => f.name).join(', ') || '(none)'}`));
+el.addEventListener('kinetix:error', (e) => say(`error: ${e.detail.errors[0]}`));
+</script>
+</body>
+</html>

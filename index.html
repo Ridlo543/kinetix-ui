@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fc">
+<title>Kinetix UI: Precision Motion Web Components</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="primitives.css">
+<link rel="stylesheet" href="docs/docs.css">
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v10M13 3L6.5 8 13 13"/>
+          </svg>
+        </span>
+        <span translate="no">Kinetix UI</span>
+      </a>
+      <span class="brand-ver" translate="no">40 + 17</span>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#overview" data-nav="overview">Docs</a>
+        <a href="#components/button" data-nav="components">Components</a>
+        <a href="#primitives" data-nav="primitives">Primitives</a>
+        <a href="#theming" data-nav="theming">Theming</a>
+        <a href="gallery/">Matrix</a>
+        <a href="robot/">Robot Lab</a>
+      </nav>
+    </div>
+
+    <div class="top-actions">
+      <button class="search-btn" type="button" id="search-trigger" aria-label="Search documentation">
+        <span class="search-btn-left">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8"/><path d="M10.8 10.8L14 14"/>
+          </svg>
+          <span>Search…</span>
+        </span>
+        <span class="kx-kbd-group"><kbd class="kx-kbd">⌘</kbd><kbd class="kx-kbd">K</kbd></span>
+      </button>
+
+      <kinetix-popover id="theme-customizer" align="end" style="--kx-popover-width:360px" label="Customize Theme" title="Customize Tokens" description="Adjust live --kx-* variables across all 40 components.">
+        <button slot="trigger" class="pill-btn" type="button">Theme</button>
+        <div class="cust-grid">
+          <div class="cust-row">
+            <span class="cust-lbl">Palette Preset</span>
+            <kinetix-toggle-group id="cust-preset" size="sm" label="Palette preset">
+              <option value="titanium" selected>Cobalt</option>
+              <option value="emerald">Emerald</option>
+              <option value="amber">Amber</option>
+              <option value="violet">Violet</option>
+            </kinetix-toggle-group>
+          </div>
+          <div class="cust-row">
+            <span class="cust-lbl">Radius</span>
+            <kinetix-toggle-group id="cust-radius" size="sm" label="Border radius">
+              <option value="0px">0px</option>
+              <option value="4px">4px</option>
+              <option value="8px" selected>8px</option>
+              <option value="12px">12px</option>
+            </kinetix-toggle-group>
+          </div>
+          <div class="cust-row">
+            <span class="cust-lbl">Border Width</span>
+            <kinetix-toggle-group id="cust-border" size="sm" label="Border width">
+              <option value="1px" selected>1px</option>
+              <option value="1.5px">1.5px</option>
+              <option value="2px">2px</option>
+            </kinetix-toggle-group>
+          </div>
+          <div class="cust-row" style="display:flex;align-items:center;justify-content:space-between">
+            <span class="cust-lbl">HUD Canvas FX</span>
+            <kinetix-toggle id="cust-fx" checked label="HUD canvas effects"></kinetix-toggle>
+          </div>
+          <div class="cust-acts">
+            <kinetix-button id="cust-copy" size="sm" variant="secondary">Copy CSS</kinetix-button>
+            <kinetix-button id="cust-reset" size="sm" variant="ghost">Reset</kinetix-button>
+          </div>
+          <div class="cust-said" id="cust-said" aria-live="polite"></div>
+        </div>
+      </kinetix-popover>
+
+      <button class="pill-btn" type="button" id="theme-toggle" aria-pressed="false">Dark</button>
+      <button class="icon-btn mob-menu-btn" type="button" id="mob-menu-btn" aria-label="Open navigation menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <div class="side-filter">
+      <input id="side-filter-input" type="search" placeholder="Filter components…" aria-label="Filter sidebar components" autocomplete="off" spellcheck="false">
+    </div>
+    <nav id="sidebar-nav" aria-label="Components and guides"></nav>
+  </aside>
+
+  <main id="main-content" class="doc-main" tabindex="-1"></main>
+
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On This Page</p>
+    <ul class="toc-list" id="toc-list"></ul>
+  </aside>
+</div>
+
+<kinetix-drawer id="mobile-drawer" side="right" title="Kinetix UI Docs">
+  <nav id="mobile-nav" aria-label="Mobile documentation navigation"></nav>
+</kinetix-drawer>
+
+<kinetix-command id="cmd-palette" dialog title="Search Kinetix UI" placeholder="Search components, primitives, or guides…"></kinetix-command>
+<kinetix-toast id="doc-toast" position="bottom-right" max="3"></kinetix-toast>
+
+<script src="button/button.js"></script>
+<script src="toggle/toggle.js"></script>
+<script src="slider/slider.js"></script>
+<script src="checkbox/checkbox.js"></script>
+<script src="radio/radio.js"></script>
+<script src="input/input.js"></script>
+<script src="tabs/tabs.js"></script>
+<script src="progress/progress.js"></script>
+<script src="rating/rating.js"></script>
+<script src="toast/toast.js"></script>
+<script src="tooltip/tooltip.js"></script>
+<script src="robot/robot.js"></script>
+<script src="gauge/gauge.js"></script>
+<script src="badge/badge.js"></script>
+<script src="drawer/drawer.js"></script>
+<script src="terminal/terminal.js"></script>
+<script src="dialog/dialog.js"></script>
+<script src="select/select.js"></script>
+<script src="dropdown-menu/dropdown-menu.js"></script>
+<script src="accordion/accordion.js"></script>
+<script src="popover/popover.js"></script>
+<script src="command/command.js"></script>
+<script src="combobox/combobox.js"></script>
+<script src="context-menu/context-menu.js"></script>
+<script src="hover-card/hover-card.js"></script>
+<script src="collapsible/collapsible.js"></script>
+<script src="toggle-group/toggle-group.js"></script>
+<script src="textarea/textarea.js"></script>
+<script src="input-otp/input-otp.js"></script>
+<script src="pagination/pagination.js"></script>
+<script src="spinner/spinner.js"></script>
+<script src="carousel/carousel.js"></script>
+<script src="calendar/calendar.js"></script>
+<script src="menubar/menubar.js"></script>
+<script src="navigation-menu/navigation-menu.js"></script>
+<script src="resizable/resizable.js"></script>
+<script src="sidebar/sidebar.js"></script>
+<script src="date-picker/date-picker.js"></script>
+<script src="data-table/data-table.js"></script>
+<script src="dropzone/dropzone.js"></script>
+<script src="docs/catalog.js"></script>
+<script src="docs/app.js"></script>
+</body>
+</html>

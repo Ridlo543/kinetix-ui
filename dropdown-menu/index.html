@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Dropdown Menu</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-height: 260px; padding: 40px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dropdown Menu</h1>
+  <p class="sub">An action menu with checkbox/radio items, shortcuts, keyboard navigation, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-dropdown-menu id="el" label="Node Actions">
+      <optgroup label="Operations">
+        <option value="inspect" shortcut="⌘I">Inspect Node</option>
+        <option value="restart" shortcut="⌘R">Restart Service</option>
+      </optgroup>
+      <optgroup label="Telemetry">
+        <option type="checkbox" value="logs" checked keep-open>Stream Logs</option>
+        <option type="radio" name="env" value="prod" checked>Production</option>
+        <option type="radio" name="env" value="staging">Staging</option>
+      </optgroup>
+      <hr>
+      <option value="delete" variant="destructive" shortcut="⌘⌫">Delete Node</option>
+    </kinetix-dropdown-menu>
+  </div>
+  <p class="hint">Click or press Enter/ArrowDown, navigate with arrows or type-ahead, and press Escape to close.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="dropdown-menu.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:select', (e) => {
+  const d = e.detail;
+  say(`select: ${d.value}${d.checked !== undefined ? ` (${d.checked ? 'on' : 'off'})` : ''}`);
+});
+</script>
+</body>
+</html>

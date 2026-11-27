@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit-01 // Futuristic Robot Telemetry</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --page: #080c14;
+    --panel: #0e1524;
+    --inset: #070b12;
+    --text: #eef4ff;
+    --mute: #93a8c8;
+    --line: rgba(120, 170, 255, 0.2);
+    --acc: #00e5ff;
+    --acc-ink: #05101c;
+    --grid: rgba(56, 189, 248, 0.06);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  html.studio-mode {
+    --page: #ffffff;
+    --panel: #f6f5ff;
+    --inset: #eceaff;
+    --text: #1d1a4a;
+    --mute: #59548a;
+    --line: #c9c5eb;
+    --acc: #5a4fd8;
+    --acc-ink: #ffffff;
+    --grid: rgba(90, 79, 216, 0.05);
+  }
+  html { overflow-x: clip; background: var(--page); color-scheme: dark; }
+  html.studio-mode { color-scheme: light; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: var(--page);
+    color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    overflow-x: clip;
+  }
+  main { width: min(680px, 100vw - 32px); padding: 28px 0 44px; }
+  .hdr { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 14px; }
+  .title-wrap { display: flex; align-items: center; gap: 10px; }
+  .status-led { width: 8px; height: 8px; border-radius: 2px; background: var(--acc); flex: none; }
+  h1 { margin: 0; font: 700 20px/1.15 "Inter", "Segoe UI", sans-serif; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+  .mono { font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .stage-bay {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 20px 16px 14px;
+  }
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cell {
+    background: var(--inset);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 7px 10px;
+  }
+  .cell-k { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+  .cell-v { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--text); }
+  .stage { display: flex; align-items: center; justify-content: center; min-height: 316px; padding: 34px 0 10px; }
+  .deck { margin-top: 14px; display: grid; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font: 600 12.5px/1 inherit;
+    cursor: pointer;
+    transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  .key:hover { border-color: var(--acc); }
+  .key:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .key[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+  .key-dot { width: 5px; height: 5px; border-radius: 1px; background: currentColor; opacity: 0.45; }
+  .key[aria-pressed="true"] .key-dot { opacity: 1; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--mute); font-size: 12.5px; }
+  .said { min-height: 1.4em; color: var(--acc); }
+  .embed body { place-items: start center; min-height: 0; }
+  .embed .hdr, .embed .telemetry, .embed .foot { display: none; }
+  .embed main { padding: 0; }
+  @media (max-width: 520px) {
+    .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .key { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hdr">
+    <div>
+      <div class="title-wrap">
+        <span class="status-led" aria-hidden="true"></span>
+        <h1>UNIT-01 // CYBERNETIC MASCOT</h1>
+      </div>
+      <p class="sub">2.5D visor parallax, Bezier servo limbs, arc-reactor core, and spring telemetry.</p>
+    </div>
+    <div class="controls" role="group" aria-label="System actions">
+      <a class="key" href="../" style="text-decoration:none">Docs</a>
+      <button class="key" id="btn-boot" type="button">Boot</button>
+      <button class="key" id="btn-pulse" type="button">EMP Pulse</button>
+      <button class="key" id="btn-motion" type="button" aria-pressed="false">Pause Motion</button>
+    </div>
+  </header>
+
+  <section class="stage-bay" aria-label="Robot telemetry bay">
+    <div class="telemetry mono" aria-label="Live telemetry">
+      <div class="cell"><span class="cell-k">State</span><span class="cell-v" id="tel-state">IDLE</span></div>
+      <div class="cell"><span class="cell-k">Core RPM</span><span class="cell-v" id="tel-rpm">28</span></div>
+      <div class="cell"><span class="cell-k">Gaze X / Y</span><span class="cell-v" id="tel-gaze">0.00 / 0.00</span></div>
+      <div class="cell"><span class="cell-k">Spring Vel</span><span class="cell-v" id="tel-vel">0</span></div>
+    </div>
+    <div class="stage">
+      <kinetix-robot id="el" state="idle" shell="titanium"></kinetix-robot>
+    </div>
+  </section>
+
+  <div class="deck">
+    <div class="row">
+      <div class="controls" role="group" aria-label="Robot state">
+        <button class="key" type="button" data-state="idle" aria-pressed="true"><span class="key-dot"></span>Idle</button>
+        <button class="key" type="button" data-state="wave" aria-pressed="false"><span class="key-dot"></span>Wave</button>
+        <button class="key" type="button" data-state="scan" aria-pressed="false"><span class="key-dot"></span>Scan</button>
+        <button class="key" type="button" data-state="alert" aria-pressed="false"><span class="key-dot"></span>Alert</button>
+        <button class="key" type="button" data-state="sleep" aria-pressed="false"><span class="key-dot"></span>Sleep</button>
+        <button class="key" type="button" data-state="overdrive" aria-pressed="false"><span class="key-dot"></span>Overdrive</button>
+      </div>
+      <div class="controls" role="group" aria-label="Shell finish">
+        <button class="key" type="button" data-shell="titanium" aria-pressed="true">Titanium</button>
+        <button class="key" type="button" data-shell="cyber" aria-pressed="false">Cyber</button>
+        <button class="key" type="button" data-shell="cobalt" aria-pressed="false">Cobalt</button>
+        <button class="key" type="button" data-shell="studio" aria-pressed="false">Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Drag &amp; fling 1:1, move pointer to track gaze, or click for EMP jump.</span>
+    <span class="said mono" aria-live="polite"></span>
+  </footer>
+</main>
+<script src="robot.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), el = document.getElementById('el');
+if (Q.get('embed') === '1') document.documentElement.classList.add('embed');
+const say = (t) => { document.querySelector('.said').textContent = t; };
+const telState = document.getElementById('tel-state');
+const telRpm = document.getElementById('tel-rpm');
+const telGaze = document.getElementById('tel-gaze');
+const telVel = document.getElementById('tel-vel');
+const btnMotion = document.getElementById('btn-motion');
+
+el.addEventListener('robot:pulse', (e) => say('EMP_PULSE // ' + e.detail.state.toUpperCase()));
+el.addEventListener('robot:state', (e) => say('MODE // ' + e.detail.state.toUpperCase()));
+el.addEventListener('robot:boot', () => say('BOOT_SEQ // ONLINE'));
+el.addEventListener('robot:motion', (e) => say(e.detail.paused ? 'MOTION // PAUSED' : 'MOTION // ACTIVE'));
+el.addEventListener('robot:dragend', (e) => say(`FLING // VX ${e.detail.vx} VY ${e.detail.vy}`));
+
+document.querySelectorAll('[data-state]').forEach((b) => b.addEventListener('click', () => {
+  el.state = b.dataset.state;
+  document.querySelectorAll('[data-state]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+document.querySelectorAll('[data-shell]').forEach((b) => b.addEventListener('click', () => {
+  el.shell = b.dataset.shell;
+  document.documentElement.classList.toggle('studio-mode', b.dataset.shell === 'studio');
+  document.querySelectorAll('[data-shell]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+document.getElementById('btn-boot').addEventListener('click', () => el.boot());
+document.getElementById('btn-pulse').addEventListener('click', () => el.pulse());
+btnMotion.addEventListener('click', () => {
+  const next = btnMotion.getAttribute('aria-pressed') !== 'true';
+  btnMotion.setAttribute('aria-pressed', String(next));
+  btnMotion.textContent = next ? 'Resume Motion' : 'Pause Motion';
+  el.setMotionPaused(next);
+});
+
+let lastTel = '';
+function syncTelemetry() {
+  const t = el.telemetry;
+  if (t) {
+    const key = `${t.state}|${t.rpm}|${t.gazeX}|${t.gazeY}|${t.velY}`;
+    if (key !== lastTel) {
+      lastTel = key;
+      telState.textContent = t.state.toUpperCase();
+      telRpm.textContent = String(t.rpm);
+      telGaze.textContent = `${t.gazeX.toFixed(2)} / ${t.gazeY.toFixed(2)}`;
+      telVel.textContent = String(t.velY);
+    }
+  }
+  requestAnimationFrame(syncTelemetry);
+}
+requestAnimationFrame(syncTelemetry);
+</script>
+</body>
+</html>

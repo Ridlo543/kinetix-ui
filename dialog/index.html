@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Dialog</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-height: 220px; padding: 40px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dialog</h1>
+  <p class="sub">A modal and alert dialog with spring scale-in, HUD lock, and focus trap.</p>
+  <div class="stage">
+    <kinetix-button id="open-std">Open Dialog</kinetix-button>
+    <kinetix-button id="open-alert" variant="secondary">Open Alert Dialog</kinetix-button>
+  </div>
+  <kinetix-dialog id="dlg" title="Deploy Production Release" description="Confirm rollout to the EU-West cluster.">
+    <p>Active connections will drain gracefully before switching traffic.</p>
+    <div slot="footer">
+      <kinetix-button variant="secondary" data-dialog-close>Cancel</kinetix-button>
+      <kinetix-button id="confirm-std">Deploy</kinetix-button>
+    </div>
+  </kinetix-dialog>
+  <kinetix-dialog id="alert-dlg" alert title="Purge Telemetry Logs?" description="This action cannot be undone. Backdrop click is locked in alert mode.">
+    <div slot="footer">
+      <kinetix-button variant="secondary" data-dialog-close>Cancel</kinetix-button>
+      <kinetix-button id="confirm-alert">Purge</kinetix-button>
+    </div>
+  </kinetix-dialog>
+  <p class="hint">Open either dialog. Tab stays trapped inside; Escape closes it.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="../button/button.js"></script>
+<script src="dialog.js"></script>
+<script>
+const dlg = document.getElementById('dlg'), adlg = document.getElementById('alert-dlg');
+const say = (t) => { document.querySelector('.said').textContent = t; };
+document.getElementById('open-std').addEventListener('click', () => dlg.show());
+document.getElementById('open-alert').addEventListener('click', () => adlg.show());
+document.getElementById('confirm-std').addEventListener('click', () => { dlg.close('confirm'); say('confirmed: deploy'); });
+document.getElementById('confirm-alert').addEventListener('click', () => { adlg.close('confirm'); say('confirmed: purge'); });
+dlg.addEventListener('kinetix:close', (e) => { if (e.detail.reason !== 'confirm') say('dialog closed: ' + e.detail.reason); });
+adlg.addEventListener('kinetix:close', (e) => { if (e.detail.reason !== 'confirm') say('alert closed: ' + e.detail.reason); });
+</script>
+</body>
+</html>

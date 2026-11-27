@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Navigation Menu</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(680px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; place-items: center; min-height: 220px; padding: 32px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Navigation Menu</h1>
+  <p class="sub">Site navigation bar with shared morphing spring viewport, hover intent, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-navigation-menu id="el" label="Primary navigation">
+      <div data-nav="Components" data-cols="2">
+        <a href="#button" data-desc="Tactile spring press with HUD lock.">Button</a>
+        <a href="#dialog" data-desc="Modal and alert dialog with focus trap.">Dialog</a>
+        <a href="#select" data-desc="Form-associated dropdown with keyboard nav.">Select</a>
+        <a href="#carousel" data-desc="1:1 drag carousel with velocity handoff.">Carousel</a>
+      </div>
+      <div data-nav="Guides">
+        <a href="#install" data-desc="Drop-in single-file script setup.">Installation</a>
+        <a href="#theming" data-desc="Override --kx-* CSS variables.">Theming</a>
+      </div>
+      <a href="#docs">Docs</a>
+    </kinetix-navigation-menu>
+  </div>
+  <p class="hint">Hover or click Components and Guides to watch the shared viewport morph smoothly.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="navigation-menu.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:navigate', (e) => { e.preventDefault(); say(`navigate -> ${e.detail.label} (${e.detail.href})`); });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Command</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; gap: 16px; min-height: 260px; padding: 32px 0; align-content: center; }
+  .bar { display: flex; justify-content: flex-end; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Command</h1>
+  <p class="sub">A searchable command palette (inline or modal dialog) with instant filtering, keyboard nav, and HUD lock.</p>
+  <div class="stage">
+    <div class="bar"><kinetix-button id="open-dlg" variant="secondary">Open Command Dialog</kinetix-button></div>
+    <kinetix-command id="el" placeholder="Type a command or search…">
+      <optgroup label="Operations">
+        <option value="deploy" shortcut="⌘D" keywords="release ship rollout">Deploy Release</option>
+        <option value="logs" shortcut="⌘L" keywords="telemetry stream">Inspect Logs</option>
+      </optgroup>
+      <optgroup label="Settings">
+        <option value="profile" shortcut="⌘P" keywords="account user">Profile</option>
+        <option value="billing" shortcut="⌘B" disabled>Billing (Locked)</option>
+      </optgroup>
+    </kinetix-command>
+    <kinetix-command id="dlg" dialog placeholder="Jump to cluster or action…">
+      <optgroup label="Clusters">
+        <option value="eu-west" shortcut="EU">EU-West // Frankfurt</option>
+        <option value="us-east" shortcut="US">US-East // Virginia</option>
+        <option value="ap-south" shortcut="AP">AP-South // Singapore</option>
+      </optgroup>
+    </kinetix-command>
+  </div>
+  <p class="hint">Type to filter, navigate with ArrowUp/ArrowDown, and press Enter to run a command.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="../button/button.js"></script>
+<script src="command.js"></script>
+<script>
+const el = document.getElementById('el'), dlg = document.getElementById('dlg'), say = (t) => { document.querySelector('.said').textContent = t; };
+document.getElementById('open-dlg').addEventListener('click', () => dlg.show());
+el.addEventListener('kinetix:select', (e) => say(`command: ${e.detail.value} (${e.detail.label})`));
+dlg.addEventListener('kinetix:select', (e) => say(`dialog command: ${e.detail.value} (${e.detail.label})`));
+</script>
+</body>
+</html>

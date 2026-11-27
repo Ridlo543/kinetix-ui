@@ -1,0 +1,60 @@
+# Kinetix UI
+
+> Precision UI controls with spring physics, subtle hard-offset cel shadows, and restrained HUD telemetry effects on one shared canvas over the page. Each component is a single plain script that registers a `<kinetix-*>` custom element: zero dependencies, no build step, MIT licensed.
+
+## Drop-in components
+
+Each is one plain script that registers a custom element. Load it with a script tag, not as a module. Do not rewrite or split the file. Each file carries a copy of the shared core; the first one loaded sets `window.KinetixFX` and the rest reuse it, so any mix shares one canvas and one loop.
+
+- [Button](button/button.js): Tactile spring press, HUD lock, and pulse ring. `<kinetix-button>`: `<kinetix-button>Confirm</kinetix-button>` (`variant="primary|secondary|outline|ghost|destructive"`, `size="sm|md|lg"`). Listen for `click`; call `el.done()` on success.
+- [Toggle](toggle/toggle.js): Compact `44x24px` form-associated switch with spring slide, pulse ring, and HUD lock. `<kinetix-toggle>`: `<kinetix-toggle label="Notifications"></kinetix-toggle>`. Read `el.checked` and listen for `change`.
+- [Slider](slider/slider.js): Form-associated range slider with spring thumb, `tabular-nums` readout pill, and arc trace on fast release. `<kinetix-slider>`: `<kinetix-slider value="30" label="Volume"></kinetix-slider>`.
+- [Checkbox](checkbox/checkbox.js): `20x20px` form-associated checkbox with spring pop, pulse ring, and HUD lock. `<kinetix-checkbox>`: `<kinetix-checkbox>Remember me</kinetix-checkbox>`.
+- [Radio](radio/radio.js): `20x20px` form-associated radio group with spring core dot, pulse ring, and arc trace. `<kinetix-radio>`: `<kinetix-radio label="Plan"><option value="a" selected>Option A</option></kinetix-radio>`.
+- [Input](input/input.js): `40px` form-associated text field with spring focus feedback and HUD lock. `<kinetix-input>`: `<kinetix-input label="Name" placeholder="Type something"></kinetix-input>`.
+- [Tabs](tabs/tabs.js): Segmented tab bar with spring indicator and HUD lock on land. `<kinetix-tabs>`: `<kinetix-tabs label="Sections"><option>Home</option><option>Profile</option></kinetix-tabs>`.
+- [Progress](progress/progress.js): `14px` telemetry bar with tick ruler, scan head, and HUD lock completion. `<kinetix-progress>`: `<kinetix-progress label="Loading"></kinetix-progress>`, call `el.set(n)`. Fires `kinetix:done`.
+- [Rating](rating/rating.js): Form-associated 5-star rating with spring pop, pulse ring, and HUD lock at five. `<kinetix-rating>`: `<kinetix-rating label="Rating"></kinetix-rating>`.
+- [Toast](toast/toast.js): Sonner-style multi-toast stack with variants, swipe-to-dismiss, action button, and HUD lock. `<kinetix-toast>`: call `el.show("Saved")` or `el.success/error/warn/info(…)`.
+- [Tooltip](tooltip/tooltip.js): Help trigger whose hint springs out with hard-offset shadow and HUD lock. `<kinetix-tooltip>`: `<kinetix-tooltip text="Helpful hint!"></kinetix-tooltip>`.
+- [Robot](robot/robot.js): Interactive multi-part SVG mascot with 1:1 drag-and-release velocity handoff, OLED boot, and 4 shells. `<kinetix-robot>`: `<kinetix-robot state="idle" shell="titanium"></kinetix-robot>`.
+- [Gauge](gauge/gauge.js): Radial telemetry meter with spring needle, threshold alerts (`warn`/`crit`), and HUD lock. `<kinetix-gauge>`: `<kinetix-gauge value="64" label="CPU Load"></kinetix-gauge>`. Fires `kinetix:threshold` and `kinetix:ping`.
+- [Badge](badge/badge.js): Live status pill (`online`, `sync`, `warn`, `error`, `offline`) with radar ping and HUD lock. `<kinetix-badge>`: `<kinetix-badge status="online" pulse>Cluster Healthy</kinetix-badge>`. Fires `kinetix:status`.
+- [Drawer](drawer/drawer.js): Slide-over drawer (`right`/`bottom`) with spring slide and 1:1 swipe-to-dismiss. `<kinetix-drawer>`: `<kinetix-drawer title="Inspector">…</kinetix-drawer>`. Fires `kinetix:open` and `kinetix:close`.
+- [Terminal](terminal/terminal.js): Command and log block with HUD lock and copy glint. `<kinetix-terminal>`: `<kinetix-terminal title="Deployment Log">…</kinetix-terminal>`. Fires `kinetix:copy`.
+- [Dialog](dialog/dialog.js): Modal and alert dialog (`alert` mode) with spring scale-in, HUD lock, and focus trap. `<kinetix-dialog>`: `<kinetix-dialog title="…">…</kinetix-dialog>`. Fires `kinetix:open` and `kinetix:close`.
+- [Select](select/select.js): Form-associated dropdown with spring menu, `<optgroup>`, keyboard nav, and HUD lock. `<kinetix-select>`: `<kinetix-select name="region"><option value="eu">EU-West</option></kinetix-select>`.
+- [Dropdown Menu](dropdown-menu/dropdown-menu.js): Action menu with checkbox/radio items, shortcuts, destructive variant, and HUD lock. `<kinetix-dropdown-menu>`: `<kinetix-dropdown-menu label="Actions">…</kinetix-dropdown-menu>`. Fires `kinetix:select`.
+- [Accordion](accordion/accordion.js): Collapsible sections with interruptible spring height, keyboard nav, and HUD lock. `<kinetix-accordion>`: `<kinetix-accordion><details open><summary>Title</summary><p>Body</p></details></kinetix-accordion>`. Fires `kinetix:change`.
+- [Popover](popover/popover.js): Floating panel with origin-aware spring entrance, focus management, and HUD lock. `<kinetix-popover>`: `<kinetix-popover label="Configure" title="…">…</kinetix-popover>`. Fires `kinetix:open` and `kinetix:close`.
+- [Command](command/command.js): Searchable command palette (inline or `dialog` mode) with instant filtering, keyboard nav, and HUD lock. `<kinetix-command>`: `<kinetix-command placeholder="Search…">…</kinetix-command>`. Fires `kinetix:select`.
+- [Combobox](combobox/combobox.js): Searchable select (single or `multiple` chips) with form association and HUD lock. `<kinetix-combobox>`: `<kinetix-combobox name="framework"><option value="next">Next.js</option></kinetix-combobox>`.
+- [Context Menu](context-menu/context-menu.js): Right-click action menu anchored at pointer coordinates with checkbox/radio items and HUD lock. `<kinetix-context-menu>`: `<kinetix-context-menu><div slot="trigger">…</div><option value="inspect">Inspect</option></kinetix-context-menu>`. Fires `kinetix:select`.
+- [Hover Card](hover-card/hover-card.js): Rich preview card on hover/focus with intent delays and HUD lock. `<kinetix-hover-card>`: `<kinetix-hover-card label="@handle"><div>Preview</div></kinetix-hover-card>`. Fires `kinetix:open` and `kinetix:close`.
+- [Collapsible](collapsible/collapsible.js): Single disclosure container with interruptible spring height and HUD lock. `<kinetix-collapsible>`: `<kinetix-collapsible label="Details"><div>Body</div></kinetix-collapsible>`. Fires `kinetix:change`.
+- [Toggle Group](toggle-group/toggle-group.js): Single or multi-select segmented toggle buttons with form association and HUD lock. `<kinetix-toggle-group>`: `<kinetix-toggle-group type="multiple" name="format"><option value="bold">B</option></kinetix-toggle-group>`.
+- [Textarea](textarea/textarea.js): Form-associated multi-line text field with autoresize, character counter, and HUD lock. `<kinetix-textarea>`: `<kinetix-textarea name="notes" autoresize maxlength="200"></kinetix-textarea>`.
+- [Input OTP](input-otp/input-otp.js): Form-associated grouped one-time passcode input with paste support, spring slot pop, and completion glint. `<kinetix-input-otp>`: `<kinetix-input-otp name="otp" length="6" groups="3,3"></kinetix-input-otp>`. Fires `kinetix:complete`.
+- [Pagination](pagination/pagination.js): Accessible page navigation with sliding spring indicator, smart ellipsis, and HUD lock. `<kinetix-pagination>`: `<kinetix-pagination total="10" page="3"></kinetix-pagination>`. Fires `change` and `kinetix:change`.
+- [Spinner](spinner/spinner.js): Clock-synced telemetry loading indicator (`ring`/`orbit`/`bars`) with completion morph. `<kinetix-spinner>`: `<kinetix-spinner size="md" variant="ring"></kinetix-spinner>`. Call `el.complete()` to morph to check.
+- [Carousel](carousel/carousel.js): Spring-driven slide carousel with 1:1 pointer drag, velocity handoff, and HUD lock. `<kinetix-carousel>`: `<kinetix-carousel><div>Slide 1</div>…</kinetix-carousel>`. Fires `change` and `kinetix:change`.
+- [Calendar](calendar/calendar.js): Form-associated date and range picker with spring month slide, keyboard grid nav, and HUD lock. `<kinetix-calendar>`: `<kinetix-calendar name="date" value="2026-11-27"></kinetix-calendar>`. Supports `mode="range"`.
+- [Menubar](menubar/menubar.js): Horizontal menu bar with hover-switch, checkbox/radio items, and HUD lock. `<kinetix-menubar>`: `<kinetix-menubar><menu label="File"><option value="new">New</option></menu></kinetix-menubar>`. Fires `kinetix:select`.
+- [Navigation Menu](navigation-menu/navigation-menu.js): Site navigation bar with shared morphing spring viewport, hover intent, and HUD lock. `<kinetix-navigation-menu>`: `<kinetix-navigation-menu><div data-nav="Components"><a href="#btn">Button</a></div></kinetix-navigation-menu>`. Fires `kinetix:navigate`.
+- [Resizable](resizable/resizable.js): Split panel group with 1:1 drag handles, keyboard resize, double-click spring reset, and HUD lock. `<kinetix-resizable>`: `<kinetix-resizable><div data-panel data-size="40">…</div><div data-panel data-size="60">…</div></kinetix-resizable>`. Fires `kinetix:resize`.
+- [Sidebar](sidebar/sidebar.js): Collapsible app navigation shell with spring icon rail, mobile drawer fallback, and HUD lock. `<kinetix-sidebar>`: `<kinetix-sidebar collapsible="icon" open><menu label="Platform"><option value="overview" icon="grid">Overview</option></menu></kinetix-sidebar>`. Fires `change`, `kinetix:select`, and `kinetix:toggle`.
+- [Date Picker](date-picker/date-picker.js): Form-associated popover date and range picker with `Intl` formatting, spring calendar, and HUD lock. `<kinetix-date-picker>`: `<kinetix-date-picker name="date" value="2026-11-27" clearable></kinetix-date-picker>`.
+- [Data Table](data-table/data-table.js): Sortable, searchable, selectable, and paginated data table built from semantic HTML. `<kinetix-data-table>`: `<kinetix-data-table searchable selectable page-size="4"><table>…</table></kinetix-data-table>`. Fires `kinetix:sort`, `kinetix:select`, `kinetix:page`.
+- [Dropzone](dropzone/dropzone.js): Form-associated drag-and-drop file picker with type/size validation, spring lift, and HUD lock. `<kinetix-dropzone>`: `<kinetix-dropzone name="files" accept=".png,.jpg,.svg" multiple></kinetix-dropzone>`. Fires `change`, `kinetix:change`, `kinetix:error`.
+Tokens are zero-specificity `--kx-*` CSS variables (colors, `--kx-danger`/`--kx-success`/`--kx-warn`, `--kx-font`/`--kx-mono`, `--kx-h`/`--kx-h-sm`/`--kx-h-lg`, `--kx-r`, `--kx-bw`, `--kx-sh`, `--kx-fx`) with built-in `html.dark` / `[data-theme="dark"]` support, `KinetixFX.setTheme()`, and `::part(...)` hooks. Canvas effects sync automatically from CSS variables and switch off for `prefers-reduced-motion` or `--kx-fx: 0`.
+
+## Static primitives stylesheet
+
+- [primitives.css](primitives.css): Zero-JS CSS classes sharing `--kx-*` tokens (Light Titanium + `html.dark` Dark Telemetry + RTL logical properties) for 17 static primitives: `.kx-card`, `.kx-table-wrap`/`.kx-table`, `.kx-separator`, `.kx-alert`, `.kx-avatar`, `.kx-breadcrumb`, `.kx-skeleton`, `.kx-kbd`, `.kx-label`, `.kx-aspect-ratio`, `.kx-empty`, `.kx-field`, `.kx-button-group`, `.kx-input-group`, `.kx-item`, `.kx-native-select`, and `.kx-scroll-area`. Live demo at [primitives/](primitives/).
+
+## The skill
+
+- [kinetix-ui skill](skills/kinetix-ui/SKILL.md): the workflow and rules these were made by.
+- [core.js](skills/kinetix-ui/core.js): the shared core (`Spring`, the effects, the palette, a custom-element base class with one clock).
+- [starter.html](skills/kinetix-ui/starter.html): the smallest whole example, a like button.
+- [look.mjs](skills/kinetix-ui/look.mjs): stops the clock, steps a reaction to chosen moments and saves the frames side by side.

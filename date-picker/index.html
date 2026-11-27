@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Date Picker</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 24px; min-height: 260px; padding: 40px 0; }
+  .col { display: grid; gap: 6px; }
+  .lbl { font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Date Picker</h1>
+  <p class="sub">Form-associated popover date and range picker with Intl formatting, spring calendar, and HUD lock.</p>
+  <div class="stage">
+    <div class="col">
+      <span class="lbl">Single + Clearable</span>
+      <kinetix-date-picker id="el" name="date" value="2026-11-27" clearable label="Release date"></kinetix-date-picker>
+    </div>
+    <div class="col">
+      <span class="lbl">Range + Dropdowns</span>
+      <kinetix-date-picker id="rng" mode="range" start="2026-11-10" end="2026-11-16" caption-layout="dropdown" label="Maintenance window" style="--kx-date-picker-width:270px"></kinetix-date-picker>
+    </div>
+  </div>
+  <p class="hint">Click the trigger to open the calendar popover, pick a date, or navigate with Arrow keys and Escape.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="date-picker.js"></script>
+<script>
+const el = document.getElementById('el'), rng = document.getElementById('rng'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('change', (e) => say('single: ' + (e.detail.value || '(cleared)')));
+rng.addEventListener('change', (e) => say('range: ' + (e.detail.value || '(picking)')));
+</script>
+</body>
+</html>

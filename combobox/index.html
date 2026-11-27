@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Combobox</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 20px; min-height: 260px; padding: 40px 0; }
+  .col { display: grid; gap: 6px; }
+  .lbl { font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Combobox</h1>
+  <p class="sub">Searchable select with single or multi-chip selection, form association, and HUD lock.</p>
+  <div class="stage">
+    <div class="col">
+      <span class="lbl">Single + Clearable</span>
+      <kinetix-combobox id="single" name="framework" label="Framework" placeholder="Select framework…" clearable>
+        <optgroup label="Frontend">
+          <option value="next" selected>Next.js</option>
+          <option value="nuxt">Nuxt</option>
+          <option value="astro">Astro</option>
+        </optgroup>
+        <optgroup label="Backend">
+          <option value="rails">Ruby on Rails</option>
+          <option value="laravel">Laravel</option>
+          <option value="phoenix" disabled>Phoenix (Offline)</option>
+        </optgroup>
+      </kinetix-combobox>
+    </div>
+    <div class="col">
+      <span class="lbl">Multiple Chips</span>
+      <kinetix-combobox id="multi" name="tags" label="Stack Tags" placeholder="Add stack…" multiple style="--kx-combobox-width:280px">
+        <option value="ts" selected>TypeScript</option>
+        <option value="pg" selected>PostgreSQL</option>
+        <option value="drizzle">Drizzle ORM</option>
+        <option value="caddy">Caddy</option>
+      </kinetix-combobox>
+    </div>
+  </div>
+  <p class="hint">Type to filter, navigate with ArrowUp/ArrowDown, press Enter to pick, or Backspace to remove chips.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="combobox.js"></script>
+<script>
+const single = document.getElementById('single'), multi = document.getElementById('multi'), say = (t) => { document.querySelector('.said').textContent = t; };
+single.addEventListener('change', () => say('single: ' + (single.value || '(empty)')));
+multi.addEventListener('change', () => say('multi: ' + JSON.stringify(multi.value)));
+</script>
+</body>
+</html>

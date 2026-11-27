@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Badge</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-height: 220px; padding: 40px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Badge</h1>
+  <p class="sub">A live status pill with radar ping and HUD lock.</p>
+  <div class="stage">
+    <kinetix-badge id="el" status="online" pulse>Cluster Healthy</kinetix-badge>
+    <kinetix-badge status="sync" pulse>SYNCING</kinetix-badge>
+    <kinetix-badge status="warn">DEGRADED</kinetix-badge>
+    <kinetix-badge status="error" pulse>FAULT</kinetix-badge>
+  </div>
+  <p class="hint">Click any badge to ping it, or click the first badge to cycle status.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="badge.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+const states = ['online', 'sync', 'warn', 'error', 'offline'];
+let idx = 0;
+el.addEventListener('click', () => { idx = (idx + 1) % states.length; el.status = states[idx]; el.textContent = states[idx].toUpperCase(); });
+el.addEventListener('kinetix:status', (e) => say('status: ' + e.detail.status));
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Spinner</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; min-height: 200px; padding: 32px 0; }
+  .col { display: grid; gap: 8px; justify-items: center; }
+  .lbl { font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+  .acts { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Spinner</h1>
+  <p class="sub">Clock-synced telemetry loading indicator with ring, orbit, bars, and completion morph.</p>
+  <div class="stage">
+    <div class="col"><span class="lbl">Ring (sm)</span><kinetix-spinner size="sm" label="Small sync"></kinetix-spinner></div>
+    <div class="col"><span class="lbl">Ring (md)</span><kinetix-spinner id="el" size="md" label="Deploying"></kinetix-spinner></div>
+    <div class="col"><span class="lbl">Orbit (lg)</span><kinetix-spinner id="orb" size="lg" variant="orbit" label="Telemetry orbit"></kinetix-spinner></div>
+    <div class="col"><span class="lbl">Bars (lg)</span><kinetix-spinner size="lg" variant="bars" label="Indexing"></kinetix-spinner></div>
+  </div>
+  <div class="acts">
+    <kinetix-button id="done-btn">Complete</kinetix-button>
+    <kinetix-button id="reset-btn" variant="secondary">Reset</kinetix-button>
+  </div>
+  <p class="hint">Click Complete to morph the spinner into a confirmed check with HUD lock.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="../button/button.js"></script>
+<script src="spinner.js"></script>
+<script>
+const el = document.getElementById('el'), orb = document.getElementById('orb'), say = (t) => { document.querySelector('.said').textContent = t; };
+document.getElementById('done-btn').addEventListener('click', () => { el.complete(); orb.complete(); });
+document.getElementById('reset-btn').addEventListener('click', () => { el.reset(); orb.reset(); say('reset'); });
+el.addEventListener('kinetix:done', () => say('kinetix:done'));
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kinetix UI: Static Primitives</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../primitives.css">
+<style>
+  * { box-sizing: border-box; }
+  html { overflow-x: clip; background: var(--kx-page); }
+  body {
+    margin: 0;
+    background: var(--kx-page);
+    color: var(--kx-ink);
+    font: 500 15px/1.45 var(--kx-font);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background .2s, color .2s;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  h1 { margin: 0; font: 800 28px/1.1 var(--kx-font); letter-spacing: -.02em; text-wrap: balance; }
+  .lede { max-width: 640px; margin: 8px 0 0; color: var(--kx-dim); text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 2147483500; padding: 8px 14px; border-radius: var(--kx-r); background: var(--kx-pri); color: var(--kx-on-pri); font: 600 13px/1 var(--kx-font); text-decoration: none; }
+  .skip:focus { left: 12px; }
+  .pill {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px;
+    border: 1px solid var(--kx-border); border-radius: 999px; background: none;
+    color: inherit; font: 600 13px/1 var(--kx-font); text-decoration: none; cursor: pointer; touch-action: manipulation;
+  }
+  @media (hover: hover) and (pointer: fine) { .pill:hover { border-color: var(--kx-ink); } }
+  @media (hover: none) and (pointer: coarse) { .pill::after { content: ""; position: absolute; inset: -6px 0; } }
+  .pill[aria-pressed="true"] { border-color: var(--kx-pri); color: var(--kx-pri); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .grid > * { min-width: 0; }
+  .span-2 { grid-column: span 2; }
+  @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } .span-2 { grid-column: auto; } }
+  .sec-lbl { margin: 0 0 10px; font: 700 11.5px/1.2 var(--kx-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--kx-dim); }
+  .stack { display: grid; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to primitives</a>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Static Primitives</h1>
+      <p class="lede">Zero-JS CSS classes in <code>primitives.css</code> for layout, typography, tables, alerts, avatars, skeletons, and form fields, sharing the exact <code>--kx-*</code> tokens.</p>
+      <div class="links">
+        <a class="pill" href="../">Documentation Browser</a>
+        <a class="pill" href="../gallery/">40 Interactive Components</a>
+        <button class="pill" type="button" id="theme-toggle" aria-pressed="false">Dark Telemetry</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="grid">
+    <!-- Card + Field + Label + Separator -->
+    <section class="kx-card">
+      <div class="kx-card-header">
+        <h2 class="kx-card-title">Deploy Cluster Node</h2>
+        <p class="kx-card-description">Card, Field, Label, and Separator composed with Kinetix controls.</p>
+        <div class="kx-card-action"><kinetix-badge status="online" pulse>Ready</kinetix-badge></div>
+      </div>
+      <div class="kx-card-content">
+        <div class="kx-field-group">
+          <div class="kx-field">
+            <label class="kx-field-label" for="node-name">Node Identifier</label>
+            <kinetix-input id="node-name" value="eu-west-04" label="Node Identifier"></kinetix-input>
+            <p class="kx-field-description">Lowercase alphanumeric slug used for telemetry routing.</p>
+          </div>
+          <div class="kx-field-separator"><span>Runtime Options</span></div>
+          <div class="kx-field" data-orientation="horizontal">
+            <div class="kx-field-content">
+              <span class="kx-field-label">Auto-failover</span>
+              <p class="kx-field-description">Promote standby replica on heartbeat loss.</p>
+            </div>
+            <kinetix-toggle checked label="Auto-failover"></kinetix-toggle>
+          </div>
+        </div>
+      </div>
+      <div class="kx-card-footer kx-border-t">
+        <kinetix-button id="deploy-btn">Deploy</kinetix-button>
+        <kinetix-button variant="secondary">Cancel</kinetix-button>
+      </div>
+    </section>
+
+    <!-- Alert + Breadcrumb + Kbd + Avatar + Skeleton -->
+    <section class="stack">
+      <div>
+        <p class="sec-lbl">Breadcrumb &amp; Kbd</p>
+        <div class="kx-card" style="padding: 14px 18px; gap: 12px;">
+          <nav class="kx-breadcrumb" aria-label="Breadcrumb">
+            <ol class="kx-breadcrumb-list">
+              <li class="kx-breadcrumb-item"><a class="kx-breadcrumb-link" href="#home">Workspace</a></li>
+              <li class="kx-breadcrumb-separator" aria-hidden="true">/</li>
+              <li class="kx-breadcrumb-item"><span class="kx-breadcrumb-ellipsis">…</span></li>
+              <li class="kx-breadcrumb-separator" aria-hidden="true">/</li>
+              <li class="kx-breadcrumb-item"><span class="kx-breadcrumb-page" aria-current="page">Primitives</span></li>
+            </ol>
+          </nav>
+          <hr class="kx-separator">
+          <div class="row" style="justify-content: space-between;">
+            <span class="kx-label">Command Palette</span>
+            <span class="kx-kbd-group"><kbd class="kx-kbd">Ctrl</kbd><kbd class="kx-kbd">K</kbd></span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-lbl">Alerts</p>
+        <div class="stack">
+          <div class="kx-alert" data-variant="info" role="alert">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.8h.01"/></svg>
+            <div class="kx-alert-title">Telemetry Sync Active</div>
+            <div class="kx-alert-description"><p>All 40 interactive controls share one canvas loop.</p></div>
+          </div>
+          <div class="kx-alert" data-variant="destructive" role="alert">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2.2L14.2 13H1.8L8 2.2z"/><path d="M8 6.5v3M8 11.2h.01"/></svg>
+            <div class="kx-alert-title">Replica Lag Threshold</div>
+            <div class="kx-alert-description"><p>Node ap-south-02 exceeded 120ms replication budget.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-lbl">Avatar &amp; Skeleton</p>
+        <div class="kx-card" style="padding: 16px 18px; gap: 14px;">
+          <div class="row" style="justify-content: space-between;">
+            <div class="kx-avatar-group">
+              <span class="kx-avatar" data-size="sm"><span class="kx-avatar-fallback">AL</span></span>
+              <span class="kx-avatar"><span class="kx-avatar-fallback">KX</span><span class="kx-avatar-badge" title="Online"></span></span>
+              <span class="kx-avatar" data-size="lg"><span class="kx-avatar-fallback">UI</span></span>
+              <span class="kx-avatar-group-count">+4</span>
+            </div>
+            <div class="row" style="gap: 8px; height: 28px;">
+              <span class="kx-label">v2.4</span>
+              <span class="kx-separator" data-orientation="vertical"></span>
+              <span class="kx-label">MIT</span>
+            </div>
+          </div>
+          <div class="row">
+            <span class="kx-skeleton" style="width: 40px; height: 40px; border-radius: 999px;"></span>
+            <div class="stack" style="flex: 1; gap: 8px;">
+              <span class="kx-skeleton" style="height: 14px; width: 72%;"></span>
+              <span class="kx-skeleton" style="height: 12px; width: 48%;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="span-2">
+      <p class="sec-lbl">Table</p>
+      <div class="kx-table-wrap">
+        <table class="kx-table">
+          <caption>Sample endpoint rows for table layout preview.</caption>
+          <thead>
+            <tr>
+              <th>Node</th>
+              <th>Region</th>
+              <th>Status</th>
+              <th style="text-align: right;">Latency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>edge-01</strong></td>
+              <td>eu-west-1</td>
+              <td>Healthy</td>
+              <td style="text-align: right;">11 ms</td>
+            </tr>
+            <tr data-state="selected">
+              <td><strong>edge-02</strong></td>
+              <td>us-east-1</td>
+              <td>Selected</td>
+              <td style="text-align: right;">18 ms</td>
+            </tr>
+            <tr>
+              <td><strong>edge-03</strong></td>
+              <td>ap-south-1</td>
+              <td>Degraded</td>
+              <td style="text-align: right;">124 ms</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Average p95</td>
+              <td style="text-align: right;">51 ms</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Aspect Ratio + Empty -->
+    <section>
+      <p class="sec-lbl">Aspect Ratio (16:9)</p>
+      <div class="kx-aspect-ratio" style="--kx-ratio: 16 / 9; display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--kx-pri) 14%, var(--kx-card)), color-mix(in srgb, var(--kx-acc) 16%, var(--kx-card)));">
+        <div style="text-align: center; padding: 16px;">
+          <div style="font: 700 13px/1.2 var(--kx-mono); color: var(--kx-pri);">16 : 9 VIEWPORT</div>
+          <div style="font-size: 12.5px; color: var(--kx-dim); margin-top: 4px;">Override via <code>--kx-ratio</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="sec-lbl">Empty State</p>
+      <div class="kx-empty">
+        <div class="kx-empty-header">
+          <div class="kx-empty-media" data-variant="icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 8h14M7 12h6"/></svg>
+          </div>
+          <h3 class="kx-empty-title">No Snapshots Found</h3>
+          <p class="kx-empty-description">Create a telemetry snapshot to inspect historical spring timings.</p>
+        </div>
+        <div class="kx-empty-content">
+          <kinetix-button variant="secondary">Create Snapshot</kinetix-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Button Group + Input Group + Native Select -->
+    <section class="stack">
+      <div>
+        <p class="sec-lbl">Button Group</p>
+        <div class="kx-button-group" role="group" aria-label="View mode">
+          <button class="kx-btn" type="button" data-active="true">Grid</button>
+          <button class="kx-btn" type="button">List</button>
+          <span class="kx-button-group-text">v2.4</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-lbl">Input Group</p>
+        <div class="kx-input-group">
+          <span class="kx-input-group-addon" data-align="inline-start"><span class="kx-input-group-text">https://</span></span>
+          <input class="kx-input-group-input" type="text" value="api.kinetix.dev" aria-label="Endpoint URL">
+          <span class="kx-input-group-addon" data-align="inline-end"><button class="kx-input-group-button" type="button">Ping</button></span>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-lbl">Native Select</p>
+        <div class="kx-native-select-wrap">
+          <select class="kx-native-select" aria-label="Runtime target">
+            <option value="edge">Edge Worker</option>
+            <option value="node">Node 24 LTS</option>
+            <option value="bun">Bun Runtime</option>
+          </select>
+          <svg class="kx-native-select-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Item + Scroll Area -->
+    <section class="stack">
+      <div>
+        <p class="sec-lbl">Item List</p>
+        <div class="kx-item-group" role="list">
+          <div class="kx-item" data-variant="outline" role="listitem">
+            <div class="kx-item-media" data-variant="icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="4.5" rx="1"/><rect x="2.5" y="9" width="11" height="4.5" rx="1"/></svg>
+            </div>
+            <div class="kx-item-content">
+              <div class="kx-item-title">Primary Cluster</div>
+              <p class="kx-item-description">EU-West worker pool configuration.</p>
+            </div>
+            <div class="kx-item-actions"><kinetix-badge status="online">Active</kinetix-badge></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="sec-lbl">Scroll Area</p>
+        <div class="kx-scroll-area" tabindex="0" style="height: 116px; padding: 10px 14px;" aria-label="Release tags">
+          <div style="display: grid; gap: 8px; font-size: 13px;">
+            <div>v2.4.0 · Sidebar &amp; Primitives</div>
+            <hr class="kx-separator">
+            <div>v2.3.0 · Calendar, Menubar, Navigation Menu, Resizable</div>
+            <hr class="kx-separator">
+            <div>v2.2.0 · Textarea, Input OTP, Pagination, Spinner, Carousel</div>
+            <hr class="kx-separator">
+            <div>v2.1.0 · Combobox, Context Menu, Hover Card, Collapsible</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../button/button.js"></script>
+<script src="../input/input.js"></script>
+<script src="../toggle/toggle.js"></script>
+<script src="../badge/badge.js"></script>
+<script>
+document.getElementById('deploy-btn').addEventListener('click', (e) => e.currentTarget.done());
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  themeBtn.textContent = dark ? 'Light Titanium' : 'Dark Telemetry';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Popover</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; min-height: 260px; padding: 40px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+  .fields { display: grid; gap: 10px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Popover</h1>
+  <p class="sub">A floating panel with origin-aware spring entrance, focus management, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-popover id="el" title="Cluster Limits" description="Adjust autoscaling bounds for EU-West.">
+      <kinetix-button slot="trigger" variant="secondary">Configure Limits</kinetix-button>
+      <div class="fields">
+        <label class="row"><span>Max Replicas</span><kinetix-input id="rep" value="12" style="--kx-input-width:120px"></kinetix-input></label>
+        <kinetix-button id="apply" data-popover-close>Apply</kinetix-button>
+      </div>
+    </kinetix-popover>
+  </div>
+  <p class="hint">Click Configure Limits, edit the field, or press Escape to dismiss.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="../button/button.js"></script>
+<script src="../input/input.js"></script>
+<script src="popover.js"></script>
+<script>
+const el = document.getElementById('el'), rep = document.getElementById('rep'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:open', () => say('popover open'));
+el.addEventListener('kinetix:close', () => say('popover closed'));
+document.getElementById('apply').addEventListener('click', () => say('applied replicas: ' + rep.value));
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Context Menu</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; place-items: center; min-height: 240px; padding: 32px 0; }
+  .zone { display: grid; place-items: center; width: 100%; min-height: 160px; border: 1px dashed #94a3b8; border-radius: 8px; background: #ffffff; color: var(--mute); font-weight: 600; cursor: context-menu; user-select: none; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Context Menu</h1>
+  <p class="sub">Right-click action menu anchored at pointer coordinates with checkbox/radio items and HUD lock.</p>
+  <div class="stage">
+    <kinetix-context-menu id="el" label="Canvas Actions">
+      <div slot="trigger" class="zone" tabindex="0">Right-click anywhere inside this surface</div>
+      <optgroup label="Canvas">
+        <option value="inspect" shortcut="⌘I">Inspect Node</option>
+        <option value="duplicate" shortcut="⌘D">Duplicate</option>
+        <option type="checkbox" value="grid" checked keep-open>Show Grid</option>
+      </optgroup>
+      <hr>
+      <optgroup label="Zoom">
+        <option type="radio" name="zoom" value="100" checked>100%</option>
+        <option type="radio" name="zoom" value="150">150%</option>
+      </optgroup>
+      <hr>
+      <option value="delete" variant="destructive" shortcut="⌘⌫">Delete Node</option>
+    </kinetix-context-menu>
+  </div>
+  <p class="hint">Right-click the surface (or press Shift+F10 when focused), then pick an action.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="context-menu.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:select', (e) => say(`select: ${e.detail.value}${e.detail.checked !== undefined ? ` (${e.detail.checked ? 'on' : 'off'})` : ''}`));
+</script>
+</body>
+</html>

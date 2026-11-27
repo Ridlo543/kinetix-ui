@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kinetix UI: Precision Motion Controls</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; --line: #d4dff5; --chip: #eaf0fc; }
+  html.dark {
+    color-scheme: dark;
+    --page: #080c14; --text: #e6f1ff; --mute: #93a8c8; --line: #1e2d4a; --chip: #111a2e;
+    --kx-card: #0e1524; --kx-ink: #e6f1ff; --kx-dim: #93a8c8; --kx-soft: #1e3a8a;
+    --kx-line: #243452; --kx-border: #4b658f;
+    --kx-pri: #00e5ff; --kx-pri-ink: #080c14; --kx-acc: #00f0ff; --kx-glow: #00f0ff;
+    --kx-track: #1a2742; --kx-fill: #00e5ff; --kx-on-pri: #080c14;
+    --kx-sh: 0 1px 2px rgba(0, 0, 0, 0.35), 1px 2px 0 rgba(30, 58, 138, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; background: var(--page); }
+  body { margin: 0; color: var(--text); background: var(--page); font: 500 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background .2s, color .2s; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 14px; }
+  h1 { margin: 0; font: 800 28px/1.1 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+  .lede { max-width: 640px; margin: 8px 0 0; color: var(--mute); text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 2147483500; padding: 8px 14px; border-radius: var(--kx-r, 8px); background: var(--kx-pri, #1e40ff); color: var(--kx-on-pri, #fff); font: 600 13px/1 var(--kx-font, sans-serif); text-decoration: none; }
+  .skip:focus { left: 12px; }
+  .pill { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+  @media (hover: hover) and (pointer: fine) { .pill:hover { border-color: var(--text); } }
+  @media (hover: none) and (pointer: coarse) { .pill::after { content: ""; position: absolute; inset: -6px 0; } }
+  .pill[aria-pressed="true"] { border-color: var(--kx-pri, #1e40ff); color: var(--kx-pri, #1e40ff); }
+  :focus-visible { outline: 2px solid var(--kx-acc, #0891b2); outline-offset: 3px; }
+  .cust-grid { display: grid; gap: 8px; }
+  .cust-row { display: grid; gap: 4px; }
+  .cust-lbl { font: 700 11px/1.2 var(--kx-mono, monospace); letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+  .cust-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+  .cust-said { font-size: 12px; color: var(--mute); min-height: 1.2em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; grid-auto-flow: dense; }
+  .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--kx-card, #fff); transition: background .2s, border-color .2s; }
+  .card.wide { grid-column: span 2; }
+  .card h2 { margin: 0; padding: 14px 16px 0; font-size: 15px; font-weight: 700; }
+  .card h2 span { margin-left: 6px; color: var(--mute); font-weight: 500; }
+  .card .how { margin: 2px 0 0; padding: 0 16px; color: var(--mute); font-size: 13px; }
+  .stage { flex: 1; display: grid; place-items: center; min-height: 230px; padding: 24px 16px; }
+  .stage.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 22px; }
+  .said { min-height: 1.45em; margin: 0; padding: 0 16px; color: var(--mute); font-size: 13px; text-align: center; }
+  .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 14px; border-top: 1px solid var(--line); margin-top: 10px; }
+  .acts .pill { height: 30px; font-size: 12.5px; }
+  .note { margin: 40px 0 0; color: var(--mute); font-size: 13px; }
+  .note code { padding: 1px 5px; border-radius: 5px; background: var(--chip); font-size: 12.5px; }
+  .toastwrap { position: relative; display: grid; justify-items: center; gap: 22px; }
+  @media (max-width: 680px) { .card.wide { grid-column: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to components</a>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Kinetix UI</h1>
+      <p class="lede">Precision UI controls with spring physics, subtle hard-offset shadows, and restrained HUD telemetry effects. Single-file Web Components with zero dependencies.</p>
+      <div class="links">
+        <a class="pill" href="../">Documentation Browser</a>
+        <a class="pill" href="../robot/">Robot Telemetry Demo</a>
+        <a class="pill" href="../primitives/">Static Primitives CSS</a>
+        <button class="pill" type="button" id="theme-toggle" aria-pressed="false">Dark Telemetry</button>
+        <kinetix-popover id="theme-customizer" style="--kx-popover-width:360px" label="Customize Theme" title="Customize Tokens" description="Adjust live --kx-* variables across all 40 components.">
+          <button slot="trigger" class="pill" type="button">Customize Theme</button>
+          <div class="cust-grid">
+            <div class="cust-row">
+              <span class="cust-lbl">Palette Preset</span>
+              <kinetix-toggle-group id="cust-preset" size="sm" label="Palette preset">
+                <option value="titanium" selected>Cobalt</option>
+                <option value="emerald">Emerald</option>
+                <option value="amber">Amber</option>
+                <option value="violet">Violet</option>
+              </kinetix-toggle-group>
+            </div>
+            <div class="cust-row">
+              <span class="cust-lbl">Radius</span>
+              <kinetix-toggle-group id="cust-radius" size="sm" label="Border radius">
+                <option value="0px">0px</option>
+                <option value="4px">4px</option>
+                <option value="8px" selected>8px</option>
+                <option value="12px">12px</option>
+              </kinetix-toggle-group>
+            </div>
+            <div class="cust-row">
+              <span class="cust-lbl">Border Width</span>
+              <kinetix-toggle-group id="cust-border" size="sm" label="Border width">
+                <option value="1px" selected>1px</option>
+                <option value="1.5px">1.5px</option>
+                <option value="2px">2px</option>
+              </kinetix-toggle-group>
+            </div>
+            <div class="cust-row" style="display:flex;align-items:center;justify-content:space-between">
+              <span class="cust-lbl">HUD Canvas FX</span>
+              <kinetix-toggle id="cust-fx" checked label="HUD canvas effects"></kinetix-toggle>
+            </div>
+            <div class="cust-acts">
+              <kinetix-button id="cust-copy" size="sm" variant="secondary">Copy CSS</kinetix-button>
+              <kinetix-button id="cust-reset" size="sm" variant="ghost">Reset</kinetix-button>
+            </div>
+            <div class="cust-said" id="cust-said" aria-live="polite"></div>
+          </div>
+        </kinetix-popover>
+      </div>
+    </div>
+  </header>
+  <main class="grid" id="grid"></main>
+  <p class="note">Effects are drawn on one canvas over the page and switch off for <code>prefers-reduced-motion</code>. Every colour is a <code>--kx-*</code> variable you can override.</p>
+</div>
+<script src="../button/button.js"></script>
+<script src="../toggle/toggle.js"></script>
+<script src="../slider/slider.js"></script>
+<script src="../checkbox/checkbox.js"></script>
+<script src="../radio/radio.js"></script>
+<script src="../input/input.js"></script>
+<script src="../tabs/tabs.js"></script>
+<script src="../progress/progress.js"></script>
+<script src="../rating/rating.js"></script>
+<script src="../toast/toast.js"></script>
+<script src="../tooltip/tooltip.js"></script>
+<script src="../robot/robot.js"></script>
+<script src="../gauge/gauge.js"></script>
+<script src="../badge/badge.js"></script>
+<script src="../drawer/drawer.js"></script>
+<script src="../terminal/terminal.js"></script>
+<script src="../dialog/dialog.js"></script>
+<script src="../select/select.js"></script>
+<script src="../dropdown-menu/dropdown-menu.js"></script>
+<script src="../accordion/accordion.js"></script>
+<script src="../popover/popover.js"></script>
+<script src="../command/command.js"></script>
+<script src="../combobox/combobox.js"></script>
+<script src="../context-menu/context-menu.js"></script>
+<script src="../hover-card/hover-card.js"></script>
+<script src="../collapsible/collapsible.js"></script>
+<script src="../toggle-group/toggle-group.js"></script>
+<script src="../textarea/textarea.js"></script>
+<script src="../input-otp/input-otp.js"></script>
+<script src="../pagination/pagination.js"></script>
+<script src="../spinner/spinner.js"></script>
+<script src="../carousel/carousel.js"></script>
+<script src="../calendar/calendar.js"></script>
+<script src="../menubar/menubar.js"></script>
+<script src="../navigation-menu/navigation-menu.js"></script>
+<script src="../resizable/resizable.js"></script>
+<script src="../sidebar/sidebar.js"></script>
+<script src="../date-picker/date-picker.js"></script>
+<script src="../data-table/data-table.js"></script>
+<script src="../dropzone/dropzone.js"></script>
+<script>
+// The gallery: every control live on one page, with its install line and a prompt that hands a coding agent the real file.
+const REPO = 'Ridlo543/kinetix-ui';
+const ITEMS = [
+  { id: 'button', name: 'Primary button', tag: 'kinetix-button', how: 'Click it.', html: '<kinetix-button data-demo="primary">Confirm</kinetix-button>' },
+  { id: 'button', name: 'Secondary button', tag: 'kinetix-button', how: 'Click it.', html: '<kinetix-button variant="secondary">Cancel</kinetix-button>' },
+  { id: 'toggle', name: 'Toggle', tag: 'kinetix-toggle', how: 'Flip it, then flip it back.', html: '<kinetix-toggle label="Notifications"></kinetix-toggle>' },
+  { id: 'slider', name: 'Slider', tag: 'kinetix-slider', how: 'Drag it fast, and let go while it is moving.', html: '<kinetix-slider value="30" label="Volume"></kinetix-slider>' },
+  { id: 'checkbox', name: 'Checkbox', tag: 'kinetix-checkbox', how: 'Tick it.', html: '<kinetix-checkbox>Remember me</kinetix-checkbox>' },
+  { id: 'radio', name: 'Radio', tag: 'kinetix-radio', how: 'Pick the other one.', html: '<kinetix-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></kinetix-radio>' },
+  { id: 'input', name: 'Text input', tag: 'kinetix-input', how: 'Click it and type.', html: '<kinetix-input label="Text" placeholder="Type something"></kinetix-input>' },
+  { id: 'tabs', name: 'Tabs', tag: 'kinetix-tabs', how: 'Pick another tab, or use the arrow keys.', html: '<kinetix-tabs label="Sections"><option>Home</option><option>Profile</option><option>Settings</option></kinetix-tabs>' },
+  { id: 'progress', name: 'Progress', tag: 'kinetix-progress', how: 'It plays a load by itself, in surges. Click it to start again.', html: '<kinetix-progress demo label="Loading"></kinetix-progress>' },
+  { id: 'rating', name: 'Rating', tag: 'kinetix-rating', how: 'Give it five.', html: '<kinetix-rating label="Rating"></kinetix-rating>' },
+  { id: 'toast', name: 'Toast', tag: 'kinetix-toast', how: 'Press Save.', html: '<div class="toastwrap"><kinetix-button variant="secondary" data-demo="save">Save</kinetix-button><kinetix-toast></kinetix-toast></div>' },
+  { id: 'tooltip', name: 'Tooltip', tag: 'kinetix-tooltip', how: 'Hover, focus or tap the button.', html: '<kinetix-tooltip text="Helpful hint!"></kinetix-tooltip>' },
+  { id: 'robot', name: 'Robot mascot', tag: 'kinetix-robot', how: 'Drag and fling it, or click for an EMP jump.', html: '<kinetix-robot shell="cobalt" style="--kx-robot-size:188px"></kinetix-robot>' },
+  { id: 'gauge', name: 'Telemetry gauge', tag: 'kinetix-gauge', how: 'Click to ping or cycle load across warn/crit thresholds.', html: '<kinetix-gauge value="64" label="CPU Load"></kinetix-gauge>' },
+  { id: 'badge', name: 'Status badge', tag: 'kinetix-badge', how: 'Click to cycle status and trigger radar ping.', html: '<kinetix-badge status="online" pulse>Cluster Healthy</kinetix-badge>' },
+  { id: 'drawer', name: 'Slide-over drawer', tag: 'kinetix-drawer', how: 'Open it, then drag the header bar to fling it closed.', html: '<div class="toastwrap"><kinetix-button variant="secondary" data-demo="drawer">Open Drawer</kinetix-button><kinetix-drawer title="Deployment Inspector"><p>Drag the header bar 1:1 to dismiss with velocity handoff, press Escape, or click outside.</p></kinetix-drawer></div>' },
+  { id: 'terminal', name: 'Deployment terminal', tag: 'kinetix-terminal', how: 'Click Copy to copy the command log.', html: '<kinetix-terminal title="Deployment Log">deploy --cluster eu-west\nhealthcheck: 18/18 passing</kinetix-terminal>', wide: true },
+  { id: 'dialog', name: 'Modal dialog', tag: 'kinetix-dialog', how: 'Open it, test Tab focus trap, or press Escape.', html: '<div class="toastwrap"><kinetix-button variant="secondary" data-demo="dialog">Open Dialog</kinetix-button><kinetix-dialog title="Deploy Production Release" description="Confirm rollout to the EU-West cluster."><p>Active connections will drain gracefully before switching traffic.</p><div slot="footer"><kinetix-button variant="secondary" data-dialog-close>Cancel</kinetix-button><kinetix-button data-demo="dlg-ok">Deploy</kinetix-button></div></kinetix-dialog></div>' },
+  { id: 'select', name: 'Select dropdown', tag: 'kinetix-select', how: 'Click or press Space/ArrowDown, then pick an option.', html: '<kinetix-select name="region" label="Cluster Region" placeholder="Select region…"><optgroup label="Primary"><option value="us-east">US-East</option><option value="eu-west" selected>EU-West</option><option value="ap-south">AP-South</option></optgroup><optgroup label="Maintenance"><option value="us-west" disabled>US-West (Offline)</option></optgroup></kinetix-select>' },
+  { id: 'dropdown-menu', name: 'Dropdown menu', tag: 'kinetix-dropdown-menu', how: 'Open the menu, toggle checkboxes, or pick an action.', html: '<kinetix-dropdown-menu label="Node Actions"><optgroup label="Operations"><option value="inspect" shortcut="⌘I">Inspect Node</option><option value="restart" shortcut="⌘R">Restart Service</option></optgroup><optgroup label="Telemetry"><option type="checkbox" value="logs" checked keep-open>Stream Logs</option><option type="radio" name="env" value="prod" checked>Production</option><option type="radio" name="env" value="staging">Staging</option></optgroup><hr><option value="delete" variant="destructive" shortcut="⌘⌫">Delete Node</option></kinetix-dropdown-menu>' },
+  { id: 'accordion', name: 'Accordion', tag: 'kinetix-accordion', how: 'Expand a section or navigate headers with ArrowUp/ArrowDown.', html: '<kinetix-accordion><details open><summary>Is it accessible?</summary><p>Follows WAI-ARIA accordion semantics with hidden closed panels.</p></details><details><summary>How does motion work?</summary><p>Interruptible spring height settling cleanly to auto.</p></details><details><summary>Zero dependencies?</summary><p>Single self-contained Web Component file.</p></details></kinetix-accordion>' },
+  { id: 'popover', name: 'Popover', tag: 'kinetix-popover', how: 'Click to open the floating panel, or press Escape.', html: '<kinetix-popover label="Configure Limits" title="Cluster Limits" description="Adjust autoscaling bounds for EU-West."><div style="display:grid;gap:8px"><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>Max Replicas</span><kinetix-input value="12" style="--kx-input-width:110px"></kinetix-input></label><kinetix-button data-popover-close>Apply</kinetix-button></div></kinetix-popover>' },
+  { id: 'combobox', name: 'Combobox', tag: 'kinetix-combobox', how: 'Type to filter options, or pick from the list.', html: '<kinetix-combobox name="framework" label="Framework" placeholder="Select framework…" clearable><optgroup label="Frontend"><option value="next" selected>Next.js</option><option value="nuxt">Nuxt</option></optgroup><optgroup label="Backend"><option value="rails">Ruby on Rails</option><option value="laravel">Laravel</option></optgroup></kinetix-combobox>' },
+  { id: 'command', name: 'Command palette', tag: 'kinetix-command', how: 'Type to filter commands, navigate with arrows, and press Enter.', html: '<kinetix-command placeholder="Type a command or search…"><optgroup label="Operations"><option value="deploy" shortcut="⌘D" keywords="release ship">Deploy Release</option><option value="logs" shortcut="⌘L" keywords="telemetry">Inspect Logs</option></optgroup><optgroup label="Settings"><option value="profile" shortcut="⌘P" keywords="account">Profile</option><option value="billing" shortcut="⌘B" disabled>Billing (Locked)</option></optgroup></kinetix-command>', wide: true },
+  { id: 'context-menu', name: 'Context menu', tag: 'kinetix-context-menu', how: 'Right-click inside the surface (or press Shift+F10).', html: '<kinetix-context-menu label="Canvas Actions"><optgroup label="Canvas"><option value="inspect" shortcut="⌘I">Inspect Node</option><option type="checkbox" value="grid" checked keep-open>Show Grid</option></optgroup><hr><option value="delete" variant="destructive" shortcut="⌘⌫">Delete Node</option></kinetix-context-menu>' },
+  { id: 'hover-card', name: 'Hover card', tag: 'kinetix-hover-card', how: 'Hover, focus, or tap @kinetix-ui to preview.', html: '<kinetix-hover-card label="@kinetix-ui"><div style="display:grid;gap:4px"><strong>Kinetix UI</strong><span style="color:var(--kx-dim);font-size:12.5px">Zero-dependency Web Components with spring physics and HUD telemetry.</span></div></kinetix-hover-card>' },
+  { id: 'collapsible', name: 'Collapsible', tag: 'kinetix-collapsible', how: 'Click the toggle button to expand or collapse.', html: '<kinetix-collapsible label="3 active worker nodes"><div style="display:grid;gap:6px;font:600 12.5px/1.3 ui-monospace,monospace"><div>eu-west-01 // healthy</div><div>us-east-02 // healthy</div><div>ap-south-01 // syncing</div></div></kinetix-collapsible>' },
+  { id: 'toggle-group', name: 'Toggle group', tag: 'kinetix-toggle-group', how: 'Toggle formatting options or navigate with arrows.', html: '<kinetix-toggle-group type="multiple" name="format" label="Formatting"><option value="bold" selected aria-label="Bold">B</option><option value="italic" aria-label="Italic">I</option><option value="underline" aria-label="Underline">U</option></kinetix-toggle-group>' },
+  { id: 'textarea', name: 'Textarea', tag: 'kinetix-textarea', how: 'Focus and type to auto-expand with character counter.', html: '<kinetix-textarea label="Release notes" placeholder="Describe deployment changes…" autoresize maxlength="160"></kinetix-textarea>' },
+  { id: 'input-otp', name: 'Input OTP', tag: 'kinetix-input-otp', how: 'Type or paste a 6-digit verification code.', html: '<kinetix-input-otp name="otp" length="6" groups="3,3" label="Verification code"></kinetix-input-otp>' },
+  { id: 'pagination', name: 'Pagination', tag: 'kinetix-pagination', how: 'Click pages or navigate with ArrowLeft/ArrowRight.', html: '<kinetix-pagination total="10" page="3" label="Results pagination"></kinetix-pagination>' },
+  { id: 'spinner', name: 'Spinner', tag: 'kinetix-spinner', how: 'Clock-synced telemetry spinner. Click Complete to morph.', html: '<div style="display:flex;align-items:center;gap:16px"><kinetix-spinner size="sm" label="Small"></kinetix-spinner><kinetix-spinner data-demo="spin-target" size="md" label="Syncing"></kinetix-spinner><kinetix-spinner size="lg" variant="orbit" label="Orbit"></kinetix-spinner><kinetix-button variant="secondary" data-demo="spin-done">Complete</kinetix-button></div>' },
+  { id: 'carousel', name: 'Carousel', tag: 'kinetix-carousel', how: 'Drag slides 1:1, click Prev/Next, or use arrow keys.', html: '<kinetix-carousel label="Telemetry slides"><div style="padding:22px 20px"><strong>Slide 01 // EU-West</strong><div style="color:var(--kx-dim);font-size:13px;margin-top:4px">Sample region card · Frankfurt</div></div><div style="padding:22px 20px"><strong>Slide 02 // US-East</strong><div style="color:var(--kx-dim);font-size:13px;margin-top:4px">Sample region card · Virginia</div></div><div style="padding:22px 20px"><strong>Slide 03 // AP-South</strong><div style="color:var(--kx-dim);font-size:13px;margin-top:4px">Sample region card · Singapore</div></div></kinetix-carousel>', wide: true },
+  { id: 'calendar', name: 'Calendar', tag: 'kinetix-calendar', how: 'Pick a date, switch months, or navigate with arrow keys.', html: '<kinetix-calendar name="date" value="2026-11-27" label="Deployment date"></kinetix-calendar>' },
+  { id: 'navigation-menu', name: 'Navigation menu', tag: 'kinetix-navigation-menu', how: 'Hover or click triggers to morph the shared viewport.', html: '<kinetix-navigation-menu label="Primary navigation"><div data-nav="Components" data-cols="2"><a href="#button" data-desc="Tactile spring press with HUD lock.">Button</a><a href="#dialog" data-desc="Modal dialog with focus trap.">Dialog</a><a href="#select" data-desc="Form-associated dropdown.">Select</a><a href="#carousel" data-desc="1:1 drag carousel.">Carousel</a></div><div data-nav="Guides"><a href="#install" data-desc="Single-file script setup.">Installation</a><a href="#theming" data-desc="Override --kx-* variables.">Theming</a></div><a href="#docs">Docs</a></kinetix-navigation-menu>', wide: true },
+  { id: 'menubar', name: 'Menubar', tag: 'kinetix-menubar', how: 'Open a menu, hover across File/View/Node, or use arrows.', html: '<kinetix-menubar label="Workspace menu"><menu label="File"><option value="new" shortcut="⌘N">New Tab</option><option value="open" shortcut="⌘O">Open</option></menu><menu label="View"><option type="checkbox" value="grid" checked keep-open>Show Grid</option><option type="radio" name="zoom" value="100" checked>100%</option><option type="radio" name="zoom" value="125">125%</option></menu><menu label="Node"><option value="restart" shortcut="⌘R">Restart</option><hr><option value="delete" variant="destructive">Delete</option></menu></kinetix-menubar>' },
+  { id: 'resizable', name: 'Resizable', tag: 'kinetix-resizable', how: 'Drag the handle 1:1, use arrow keys, or double-click to reset.', html: '<kinetix-resizable label="Workspace split"><div style="padding:16px" data-panel data-size="38" data-min="20" data-max="75"><strong>Sidebar</strong><div style="color:var(--kx-dim);font-size:12.5px;margin-top:4px">Cluster nodes</div></div><div style="padding:16px" data-panel data-size="62" data-min="25" data-max="80"><strong>Inspector</strong><div style="color:var(--kx-dim);font-size:12.5px;margin-top:4px">Drag handle or double-click to reset.</div></div></kinetix-resizable>', wide: true },
+  { id: 'date-picker', name: 'Date picker', tag: 'kinetix-date-picker', how: 'Click to open the calendar popover and pick a date.', html: '<kinetix-date-picker name="release" value="2026-11-27" clearable label="Release date"></kinetix-date-picker>' },
+  { id: 'sidebar', name: 'Sidebar', tag: 'kinetix-sidebar', how: 'Toggle the rail to collapse to icon mode, or switch nav items.', html: '<kinetix-sidebar label="Workspace navigation" collapsible="icon" open style="--kx-sidebar-height:240px"><div slot="header">Kinetix Cloud</div><menu label="Platform"><option value="overview" icon="grid" selected>Overview</option><option value="nodes" icon="server" badge="12">Nodes</option><option value="logs" icon="terminal">Logs</option></menu><div style="color:var(--kx-dim);font-size:13px">Select a section or toggle the sidebar rail.</div></kinetix-sidebar>', wide: true },
+  { id: 'dropzone', name: 'Dropzone', tag: 'kinetix-dropzone', how: 'Drop files or click to browse with type/size validation.', html: '<kinetix-dropzone name="assets" accept=".png,.jpg,.svg,.json" multiple max-files="4" label="Drop files or click"></kinetix-dropzone>' },
+  { id: 'data-table', name: 'Data table', tag: 'kinetix-data-table', how: 'Filter rows, click headers to sort, select rows, or paginate.', html: '<kinetix-data-table searchable selectable page-size="3" label="Cluster nodes"><table><thead><tr><th data-key="node" data-sortable>Node</th><th data-key="region" data-sortable>Region</th><th data-key="status" data-sortable>Status</th><th data-key="latency" data-sortable data-type="number" data-align="right">Latency</th></tr></thead><tbody><tr><td>edge-01</td><td>eu-west-1</td><td>Healthy</td><td>11</td></tr><tr><td>edge-02</td><td>us-east-1</td><td>Healthy</td><td>18</td></tr><tr><td>edge-03</td><td>ap-south-1</td><td>Degraded</td><td>124</td></tr><tr><td>edge-04</td><td>eu-central-1</td><td>Healthy</td><td>14</td></tr></tbody></table></kinetix-data-table>', wide: true },
+];
+
+// What each prompt says about wiring its component in. The rest of the prompt is the same for all of them.
+const WIRE = {
+  button: ['Use <kinetix-button>Confirm</kinetix-button> where my main button is, and <kinetix-button variant="secondary">Cancel</kinetix-button> for a quieter one. The text inside is the label.',
+    'Listen for click on the element as usual. For a submit button inside a form, add type="submit". The disabled attribute works like a button\'s.',
+    'When the action has actually succeeded, call el.done() to land a check on the button. Do not call it for a failure.'],
+  toggle: ['Use <kinetix-toggle label="…"></kinetix-toggle> where my switch is. The label is what a screen reader hears, so name the setting.',
+    'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox (value "on", or the value attribute).',
+    'Setting el.checked from code jumps to the end without the animation; only a person flipping it plays the spring slide and HUD lock.'],
+  slider: ['Use <kinetix-slider value="30" label="…"></kinetix-slider> where my slider is. min, max, step and unit (shown after the number, "%" by default) work as attributes.',
+    'Read el.value. It fires input while it moves and change when it is let go. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --kx-slider-width CSS variable to change that. It keeps 24 pixels above it for the value pill.'],
+  checkbox: ['Use <kinetix-checkbox>Remember me</kinetix-checkbox>. The text inside is the label.', 'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox.'],
+  radio: ['List the choices as <option>s inside it: <kinetix-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></kinetix-radio>. The label is what a screen reader hears for the group.',
+    'Read el.value and listen for change. With a name attribute it is sent with its form.'],
+  input: ['Use <kinetix-input label="…" placeholder="…"></kinetix-input> where my text field is. type can be text, email, search, url, tel or password.',
+    'Read and set el.value. It fires input and change like a text input. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --kx-input-width CSS variable to change that.'],
+  tabs: ['List the tabs as <option>s inside it: <kinetix-tabs label="…"><option value="home">Home</option>…</kinetix-tabs>.',
+    'It only draws the tabs. Listen for change (e.detail has index, value and label) and show the matching panel yourself. el.selected is the index; setting it moves the tab without the landing effects.'],
+  progress: ['Put <kinetix-progress label="…"></kinetix-progress> where my progress bar is. The label is what a screen reader hears, so say what is loading.',
+    'Wire it to my real task: call el.set(n) with progress from 0 to 1 as often as it changes. The bar eases toward the number, so a jump is still ridden. el.set(n, true) goes straight there.',
+    'Listen for the "kinetix:done" event and move on from there. It fires once, when the bar itself reaches the end, a moment after my task finishes. el.reset() puts it back to 0.',
+    'With the demo attribute it plays a pretend load on a loop. Do not ship it with that attribute.',
+    'It is 280 pixels wide (set --kx-progress-width to change it) and keeps 26 pixels above the bar for the completion lock and about 60 below for the telemetry ruler and percentage.'],
+  rating: ['Use <kinetix-rating label="…"></kinetix-rating>.', 'Read el.value (0 to 5) and listen for change. Clicking the lit star again clears it. With a name attribute it is sent with its form.'],
+  toast: ['Put <kinetix-toast></kinetix-toast> where my toasts should appear, and call el.show("Saved") when there is something to say. It is a status region, so the message is read out.',
+    'It stays for the duration attribute (2.6 seconds by default), or until el.hide(). It has a close button.',
+    'The element keeps its place on the page while the toast is hidden. Position it yourself, for example position: fixed; left: 24px; bottom: 24px.'],
+  tooltip: ['Use <kinetix-tooltip text="…" label="…"></kinetix-tooltip> next to the thing it explains. text is the hint; label is what a screen reader calls the button ("Help" by default).',
+    'It opens on hover, focus and tap, and Escape closes it. Whatever is inside the element replaces the "?" on the button.'],
+  robot: ['Use <kinetix-robot state="idle" shell="titanium"></kinetix-robot> as a drop-in interactive mascot or status indicator.',
+    'Set state ("idle", "wave", "scan", "alert", "sleep", "overdrive") and shell ("titanium", "cyber", "cobalt", "studio") via attributes or properties.',
+    'Supports 1:1 drag-and-release with spring velocity handoff (set draggable="false" to disable), el.boot(), el.pulse(), and el.setMotionPaused(bool).'],
+  gauge: ['Use <kinetix-gauge value="64" label="CPU Load"></kinetix-gauge> for radial telemetry readouts.',
+    'Set el.value (or min, max, warn, crit, unit attributes). Listen for kinetix:threshold and kinetix:ping.'],
+  badge: ['Use <kinetix-badge status="online" pulse>Cluster Healthy</kinetix-badge> for live status pills.',
+    'Status supports online, sync, warn, error, and offline. Listen for kinetix:status.'],
+  drawer: ['Put <kinetix-drawer title="Deployment Inspector">…</kinetix-drawer> on the page and call el.show(), el.close(), or el.toggle().',
+    'Supports side="right" or side="bottom", 1:1 swipe-to-dismiss with velocity handoff, Escape, and backdrop click.'],
+  terminal: ['Use <kinetix-terminal title="Deployment Log">line 1\nline 2</kinetix-terminal> for command/log blocks.',
+    'Call el.append(text, level), el.clear(), or el.copy(). Listen for kinetix:copy.'],
+  dialog: ['Put <kinetix-dialog title="…" description="…">…</kinetix-dialog> on the page and call el.show() or el.close().',
+    'Add the alert attribute for AlertDialog mode (locks backdrop click and focuses [data-dialog-close]). Supports slot="footer" and Escape.'],
+  select: ['Use <kinetix-select name="region" label="Region" placeholder="Select…"><option value="us">US-East</option>…</kinetix-select>.',
+    'Supports <optgroup>, disabled options, keyboard navigation (ArrowUp/Down/Home/End/type-ahead), and FormData submission. Read el.value and listen for change.'],
+  'dropdown-menu': ['Use <kinetix-dropdown-menu label="Actions"><option value="edit" shortcut="⌘E">Edit</option>…</kinetix-dropdown-menu>.',
+    'Supports <optgroup>, <hr>, type="checkbox", type="radio", variant="destructive", slot="trigger", and align="start|center|end". Listen for kinetix:select.'],
+  accordion: ['Use <kinetix-accordion><details open><summary>Title</summary><p>Body</p></details>…</kinetix-accordion>.',
+    'Supports type="single|multiple", collapsible="false", el.open(i)/close(i)/toggle(i), and ArrowUp/Down/Home/End navigation. Listen for kinetix:change.'],
+  popover: ['Use <kinetix-popover label="Configure" title="…" description="…"><kinetix-button slot="trigger">Open</kinetix-button><p>Body</p></kinetix-popover>.',
+    'Supports align="start|center|end", [data-popover-close], el.show()/close()/toggle(), and Escape. Listen for kinetix:open and kinetix:close.'],
+  command: ['Use <kinetix-command placeholder="Search…"><optgroup label="Group"><option value="id" shortcut="⌘K">Label</option></optgroup></kinetix-command>.',
+    'Add the dialog attribute for modal CommandDialog mode (el.show()/close()). Listen for kinetix:select.'],
+  combobox: ['Use <kinetix-combobox name="framework" label="Framework" clearable><option value="next" selected>Next.js</option>…</kinetix-combobox>.',
+    'Add multiple for chip multi-select. Supports <optgroup>, FormData submission, and ArrowUp/Down/Enter/Escape. Listen for change.'],
+  'context-menu': ['Use <kinetix-context-menu><div slot="trigger">Right-click area</div><option value="inspect" shortcut="⌘I">Inspect</option>…</kinetix-context-menu>.',
+    'Supports <optgroup>, <hr>, type="checkbox", type="radio", variant="destructive", and Shift+F10. Listen for kinetix:select.'],
+  'hover-card': ['Use <kinetix-hover-card open-delay="200" close-delay="160"><a slot="trigger" href="#">@handle</a><div>Preview</div></kinetix-hover-card>.',
+    'Supports align="start|center|end", hover/focus intent delays, touch tap toggle, and Escape. Listen for kinetix:open and kinetix:close.'],
+  collapsible: ['Use <kinetix-collapsible label="Details" open><div>Content</div></kinetix-collapsible>.',
+    'Supports custom slot="trigger", el.show()/close()/toggle(), and interruptible spring height. Listen for kinetix:change.'],
+  'toggle-group': ['Use <kinetix-toggle-group type="multiple" name="format"><option value="bold" selected>B</option>…</kinetix-toggle-group>.',
+    'Supports type="single|multiple", variant="default|outline", size="sm", spacing, required, and FormData submission. Listen for change.'],
+  textarea: ['Use <kinetix-textarea name="notes" label="Notes" placeholder="Write…" autoresize maxlength="200"></kinetix-textarea>.',
+    'Read and set el.value. Supports autoresize, maxlength counter, invalid state, and FormData submission.'],
+  'input-otp': ['Use <kinetix-input-otp name="otp" length="6" groups="3,3" label="Verification code"></kinetix-input-otp>.',
+    'Read and set el.value. Supports paste, mask, pattern="digits|alphanumeric", FormData submission, and kinetix:complete.'],
+  pagination: ['Use <kinetix-pagination total="10" page="3" label="Pagination"></kinetix-pagination>.',
+    'Read and set el.page. Supports siblings, compact, and ArrowLeft/ArrowRight/Home/End. Listen for change or kinetix:change.'],
+  spinner: ['Use <kinetix-spinner size="md" variant="ring" label="Loading"></kinetix-spinner>.',
+    'Supports size="sm|md|lg", variant="ring|orbit|bars", paused, and el.complete() / el.reset() (fires kinetix:done).'],
+  carousel: ['Put slide elements inside <kinetix-carousel label="Slides"><div>Slide 1</div>…</kinetix-carousel>.',
+    'Supports 1:1 pointer drag with velocity handoff, loop, orientation="horizontal|vertical", el.next()/prev()/go(i), and ArrowLeft/ArrowRight.'],
+  calendar: ['Use <kinetix-calendar name="date" value="2026-11-27" label="Date"></kinetix-calendar>.',
+    'Supports mode="single|range", min, max, week-starts-on, caption-layout="dropdown", FormData submission, and Arrow/PageUp/PageDown grid nav.'],
+  menubar: ['Use <kinetix-menubar label="Menu"><menu label="File"><option value="new" shortcut="⌘N">New</option></menu>…</kinetix-menubar>.',
+    'Supports hover-switch, checkbox/radio items, destructive variant, ArrowLeft/ArrowRight menu switching, and kinetix:select.'],
+  'navigation-menu': ['Use <kinetix-navigation-menu><div data-nav="Components" data-cols="2"><a href="#btn" data-desc="…">Button</a></div><a href="#docs">Docs</a></kinetix-navigation-menu>.',
+    'Supports shared morphing spring viewport, hover intent, keyboard nav, and kinetix:navigate.'],
+  resizable: ['Put <div data-panel data-size="40" data-min="20" data-max="80">…</div> children inside <kinetix-resizable>.',
+    'Supports orientation="horizontal|vertical", 1:1 drag handles, ArrowLeft/ArrowRight resize, double-click spring reset, and kinetix:resize.'],
+  sidebar: ['Nest <menu label="Group"><option value="id" icon="grid">Label</option></menu> and main content inside <kinetix-sidebar collapsible="icon" open>.',
+    'Supports collapsible="icon|offcanvas|none", side="left|right", variant="sidebar|floating|inset", mobile drawer fallback, el.toggle()/show()/close(), and kinetix:select.'],
+  'date-picker': ['Use <kinetix-date-picker name="date" value="2026-11-27" clearable label="Date"></kinetix-date-picker>.',
+    'Supports mode="single|range", min, max, caption-layout="dropdown", Intl.DateTimeFormat display, FormData submission, and Escape.'],
+  'data-table': ['Wrap a semantic <table> inside <kinetix-data-table searchable selectable page-size="4">.',
+    'Supports data-sortable, data-type="number|string", el.columns/el.data, el.selectedRows, and kinetix:sort/select/page.'],
+  dropzone: ['Use <kinetix-dropzone name="files" accept=".png,.jpg,.svg" multiple max-files="4" max-size="2097152"></kinetix-dropzone>.',
+    'Supports drag-and-drop, click/keyboard browse, FormData submission, el.files/clear(), and kinetix:change/error.'],
+};
+const SKILL = { url: new URL('../skills/kinetix-ui/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
+const fileUrl = (id) => new URL(`../${id}/${id}.js`, location.href).href;
+const prompt = (it) => [
+  `Add the Kinetix ${it.name.toLowerCase()} to my app. It is a single JavaScript file with no dependencies that defines a <${it.tag}> element.`,
+  `1. Get the file from ${fileUrl(it.id)} and save it in my project as ${it.id}.js. Do not rewrite it or split it up.`,
+  `2. Load it with a plain script tag (not type="module").`,
+  ...WIRE[it.id].map((l, i) => `${i + 3}. ${l}`),
+  `${WIRE[it.id].length + 3}. Its effects are drawn on one fixed canvas over the page, so they can fly outside the control. They switch off for prefers-reduced-motion. Its colours are --kx-* CSS variables.`,
+  `When you are done, show me where you put it and what listens to it. If something about it needs to look different, tell me instead of editing the effects.`,
+  ``,
+  `These components were made with my kinetix-ui skill: ${SKILL.url}`,
+  `If you can install skills, install it with: ${SKILL.install}`,
+  `Read it before you start. For this job, follow its "Wire it in" and "Check it" sections. If I later ask you to change how it reacts, or to make another control in the same style, use the whole skill.`,
+].join('\n');
+
+const grid = document.getElementById('grid');
+for (const it of ITEMS) {
+  const card = document.createElement('section'); card.className = 'card' + (it.wide ? ' wide' : '');
+  card.innerHTML = `<h2>${it.name}<span translate="no">&lt;${it.tag}&gt;</span></h2><p class="how">${it.how}</p><div class="stage">${it.html}</div><p class="said" aria-live="polite"></p>
+    <div class="acts"><a class="pill" href="../${it.id}/">Docs and demo</a><button class="pill" type="button" data-copy="cmd">Copy tag</button><button class="pill" type="button" data-copy="prompt">Copy a prompt for your agent</button></div>`;
+  const said = card.querySelector('.said');
+  const localTag = `<script src="${it.id}.js"><\/script><${it.tag}></${it.tag}>`;
+  card.querySelector('[data-copy=cmd]').addEventListener('click', (e) => copy(localTag, e.currentTarget, said));
+  card.querySelector('[data-copy=prompt]').addEventListener('click', (e) => copy(prompt(it), e.currentTarget, said));
+  grid.append(card);
+  const el = card.querySelector(it.tag), say = (t) => { said.textContent = t; };   // the one line under each control that says what happened
+  if (it.tag === 'kinetix-button' && el.dataset.demo === 'primary') el.addEventListener('click', () => { say('Clicked'); setTimeout(() => el.done(), 760); });
+  else if (it.tag === 'kinetix-button') el.addEventListener('click', () => say('Clicked'));
+  else if (it.tag === 'kinetix-toast') card.querySelector('[data-demo=save]').addEventListener('click', () => el.show('Saved successfully!'));
+  else if (it.tag === 'kinetix-progress') el.addEventListener('kinetix:done', () => say('kinetix:done'));
+  else if (it.tag === 'kinetix-tabs') el.addEventListener('change', (e) => say(`Tab: ${e.detail.label}`));
+  else if (it.tag === 'kinetix-robot') {
+    el.addEventListener('robot:pulse', () => say('EMP pulse'));
+    el.addEventListener('robot:dragend', (e) => say(`Flung (${e.detail.vx}, ${e.detail.vy})`));
+  } else if (it.tag === 'kinetix-gauge') {
+    const vals = [64, 82, 95, 38]; let gi = 0;
+    el.addEventListener('click', () => { gi = (gi + 1) % vals.length; el.value = vals[gi]; say(`Load: ${vals[gi]}%`); });
+    el.addEventListener('kinetix:threshold', (e) => say(`Threshold: ${e.detail.zone} (${e.detail.value}%)`));
+  } else if (it.tag === 'kinetix-badge') {
+    const sts = ['online', 'sync', 'warn', 'error', 'offline']; let bi = 0;
+    el.addEventListener('click', () => { bi = (bi + 1) % sts.length; el.status = sts[bi]; el.textContent = sts[bi].toUpperCase(); });
+    el.addEventListener('kinetix:status', (e) => say(`Status: ${e.detail.status}`));
+  } else if (it.tag === 'kinetix-drawer') {
+    card.querySelector('[data-demo=drawer]').addEventListener('click', () => el.show());
+    el.addEventListener('kinetix:open', () => say('Drawer open'));
+    el.addEventListener('kinetix:close', () => say('Drawer closed'));
+  } else if (it.tag === 'kinetix-terminal') {
+    el.addEventListener('kinetix:copy', () => say('Log copied'));
+  } else if (it.tag === 'kinetix-dialog') {
+    card.querySelector('[data-demo=dialog]').addEventListener('click', () => el.show());
+    card.querySelector('[data-demo=dlg-ok]').addEventListener('click', () => { el.close('confirm'); say('Confirmed: deploy'); });
+    el.addEventListener('kinetix:open', () => say('Dialog open'));
+    el.addEventListener('kinetix:close', (e) => { if (e.detail.reason !== 'confirm') say(`Closed (${e.detail.reason})`); });
+  } else if (it.tag === 'kinetix-dropdown-menu') {
+    el.addEventListener('kinetix:select', (e) => say(`select: ${e.detail.value}${e.detail.checked !== undefined ? ` (${e.detail.checked ? 'on' : 'off'})` : ''}`));
+  } else if (it.tag === 'kinetix-accordion') {
+    el.addEventListener('kinetix:change', (e) => say(`section ${e.detail.index + 1}: ${e.detail.open ? 'open' : 'closed'}`));
+  } else if (it.tag === 'kinetix-popover') {
+    el.addEventListener('kinetix:open', () => say('Popover open'));
+    el.addEventListener('kinetix:close', () => say('Popover closed'));
+  } else if (it.tag === 'kinetix-command') {
+    el.addEventListener('kinetix:select', (e) => say(`command: ${e.detail.value}`));
+  } else if (it.tag === 'kinetix-context-menu') {
+    el.addEventListener('kinetix:select', (e) => say(`context: ${e.detail.value}${e.detail.checked !== undefined ? ` (${e.detail.checked ? 'on' : 'off'})` : ''}`));
+  } else if (it.tag === 'kinetix-hover-card') {
+    el.addEventListener('kinetix:open', () => say('Hover card open'));
+    el.addEventListener('kinetix:close', () => say('Hover card closed'));
+  } else if (it.tag === 'kinetix-collapsible') {
+    el.addEventListener('kinetix:change', (e) => say(`collapsible: ${e.detail.open ? 'open' : 'closed'}`));
+  } else if (it.tag === 'kinetix-toggle-group') {
+    el.addEventListener('change', () => say(`toggle-group: ${JSON.stringify(el.value)}`));
+  } else if (it.tag === 'kinetix-textarea') {
+    el.addEventListener('input', () => say(`length: ${el.value.length}`));
+  } else if (it.tag === 'kinetix-input-otp') {
+    el.addEventListener('input', () => say(`otp: ${el.value || '(empty)'}`));
+    el.addEventListener('kinetix:complete', (e) => say(`complete: ${e.detail.value}`));
+  } else if (it.tag === 'kinetix-pagination') {
+    el.addEventListener('change', (e) => say(`page ${e.detail.page}`));
+  } else if (it.tag === 'kinetix-spinner') {
+    const target = card.querySelector('[data-demo=spin-target]');
+    card.querySelector('[data-demo=spin-done]').addEventListener('click', () => {
+      if (target.done) { target.reset(); say('reset'); } else { target.complete(); say('kinetix:done'); }
+    });
+  } else if (it.tag === 'kinetix-carousel') {
+    el.addEventListener('change', (e) => say(`slide ${e.detail.index + 1} / ${e.detail.count}`));
+  } else if (it.tag === 'kinetix-calendar') {
+    el.addEventListener('change', (e) => say(`date: ${e.detail.value || '(picking)'}`));
+  } else if (it.tag === 'kinetix-menubar') {
+    el.addEventListener('kinetix:select', (e) => say(`${e.detail.menu} -> ${e.detail.value}`));
+  } else if (it.tag === 'kinetix-navigation-menu') {
+    el.addEventListener('kinetix:navigate', (e) => { e.preventDefault(); say(`nav -> ${e.detail.label}`); });
+  } else if (it.tag === 'kinetix-resizable') {
+    el.addEventListener('kinetix:resize', (e) => say(`sizes: ${e.detail.sizes.join('% / ')}%`));
+  } else if (it.tag === 'kinetix-sidebar') {
+    el.addEventListener('kinetix:select', (e) => say(`nav: ${e.detail.group} / ${e.detail.value}`));
+    el.addEventListener('kinetix:toggle', (e) => say(`sidebar: ${e.detail.open ? 'open' : 'collapsed'}`));
+  } else if (it.tag === 'kinetix-date-picker') {
+    el.addEventListener('change', (e) => say(`date: ${e.detail.value || '(cleared)'}`));
+  } else if (it.tag === 'kinetix-data-table') {
+    el.addEventListener('kinetix:sort', (e) => say(`sort: ${e.detail.key} (${e.detail.direction})`));
+    el.addEventListener('kinetix:select', (e) => say(`selected: ${e.detail.selected.length}`));
+    el.addEventListener('kinetix:page', (e) => say(`page: ${e.detail.page}`));
+  } else if (it.tag === 'kinetix-dropzone') {
+    el.addEventListener('change', (e) => say(`files: ${e.detail.files.length}`));
+    el.addEventListener('kinetix:error', (e) => say(`error: ${e.detail.errors[0]}`));
+  } else el.addEventListener('change', () => say(`change: ${it.tag === 'kinetix-toggle' || it.tag === 'kinetix-checkbox' ? (el.checked ? 'on' : 'off') : el.value}`));
+}
+// Copying needs the clipboard API, which plain http (other than localhost) does not have, so fall back to a selected textarea.
+async function copy(text, btn, said) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  said.textContent = ok ? (btn.dataset.copy === 'cmd' ? 'Tag copied' : 'Prompt copied') : 'Could not copy here';
+}
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  themeBtn.textContent = dark ? 'Light Titanium' : 'Dark Telemetry';
+  const robot = document.querySelector('kinetix-robot');
+  if (robot) robot.shell = dark ? 'titanium' : 'cobalt';
+});
+const custPreset = document.getElementById('cust-preset');
+const custRadius = document.getElementById('cust-radius');
+const custBorder = document.getElementById('cust-border');
+const custFx = document.getElementById('cust-fx');
+const custSaid = document.getElementById('cust-said');
+const applyCustom = () => {
+  const fx = window.KinetixFX;
+  if (!fx) return;
+  const preset = custPreset.value || 'titanium';
+  const base = fx.themes[preset] || {};
+  fx.setTheme({
+    ...base,
+    '--kx-r': custRadius.value || '8px',
+    '--kx-bw': custBorder.value || '1px',
+    '--kx-fx': custFx.checked ? '1' : '0',
+  });
+};
+custPreset.addEventListener('change', applyCustom);
+custRadius.addEventListener('change', applyCustom);
+custBorder.addEventListener('change', applyCustom);
+custFx.addEventListener('change', applyCustom);
+document.getElementById('cust-copy').addEventListener('click', (e) => {
+  const fx = window.KinetixFX;
+  const preset = custPreset.value || 'titanium';
+  const vars = { ...(fx?.themes[preset] || {}), '--kx-r': custRadius.value || '8px', '--kx-bw': custBorder.value || '1px' };
+  if (!custFx.checked) vars['--kx-fx'] = '0';
+  const css = `:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`;
+  copy(css, e.currentTarget, custSaid);
+  custSaid.textContent = 'CSS tokens copied';
+});
+document.getElementById('cust-reset').addEventListener('click', () => {
+  custPreset.value = 'titanium';
+  custRadius.value = '8px';
+  custBorder.value = '1px';
+  custFx.checked = true;
+  window.KinetixFX?.setTheme('titanium');
+  custSaid.textContent = 'Reset to Titanium Cobalt';
+});
+</script>
+</body>
+</html>

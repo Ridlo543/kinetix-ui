@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetix Menubar</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --page: #f6f8fc; --text: #0b1224; --mute: #526384; }
+  html { overflow-x: clip; background: var(--page); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--page); color: var(--text); font: 15px/1.45 -apple-system, "Inter", "Segoe UI", sans-serif; overflow-x: clip; }
+  main { width: min(640px, 100vw - 32px); padding: 40px 0 60px; }
+  h1 { margin: 0; font: 800 26px/1.1 -apple-system, "Inter", "Segoe UI", sans-serif; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 0; color: var(--mute); }
+  .stage { display: grid; place-items: center; min-height: 220px; padding: 32px 0; }
+  .hint, .said { margin: 0 4px; color: var(--mute); } .said { min-height: 1.45em; margin-top: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Menubar</h1>
+  <p class="sub">Desktop-grade horizontal menu bar with hover-switch, checkbox/radio items, and HUD lock.</p>
+  <div class="stage">
+    <kinetix-menubar id="el" label="Workspace menu">
+      <menu label="File">
+        <option value="new" shortcut="⌘N">New Tab</option>
+        <option value="open" shortcut="⌘O">Open Workspace</option>
+        <hr>
+        <option value="print" disabled>Print…</option>
+      </menu>
+      <menu label="View">
+        <option type="checkbox" value="sidebar" checked keep-open>Show Sidebar</option>
+        <option type="checkbox" value="grid" keep-open>Telemetry Grid</option>
+        <hr>
+        <option type="radio" name="zoom" value="100" checked>100%</option>
+        <option type="radio" name="zoom" value="125">125%</option>
+      </menu>
+      <menu label="Node">
+        <option value="restart" shortcut="⌘R">Restart Service</option>
+        <hr>
+        <option value="delete" variant="destructive" shortcut="⌘⌫">Delete Node</option>
+      </menu>
+    </kinetix-menubar>
+  </div>
+  <p class="hint">Open a menu, hover across File/View/Node, or switch with ArrowLeft/ArrowRight.</p>
+  <p class="said" aria-live="polite"></p>
+</main>
+<script src="menubar.js"></script>
+<script>
+const el = document.getElementById('el'), say = (t) => { document.querySelector('.said').textContent = t; };
+el.addEventListener('kinetix:select', (e) => say(`${e.detail.menu} -> ${e.detail.value}${e.detail.checked !== undefined ? ` (${e.detail.checked ? 'on' : 'off'})` : ''}`));
+</script>
+</body>
+</html>

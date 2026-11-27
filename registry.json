@@ -1,0 +1,376 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kinetix-ui",
+  "homepage": "https://kinetix-ui-eta.vercel.app",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:file",
+      "title": "Kinetix Button",
+      "description": "Precision tactile button with hard-offset cel shadow, spring press, HUD lock, and done() check glint. One file, no dependencies, defines <kinetix-button>.",
+      "categories": ["button", "ui", "motion"],
+      "files": [{ "path": "button/button.js", "type": "registry:file", "target": "~/public/kinetix-ui/button.js" }],
+      "docs": "Load /kinetix-ui/button.js with a plain script tag, then use <kinetix-button>Confirm</kinetix-button> (variant=\"secondary\" for secondary). Listen for click; call el.done() on success."
+    },
+    {
+      "name": "toggle",
+      "type": "registry:file",
+      "title": "Kinetix Toggle",
+      "description": "Compact 44x24px form-associated switch with spring slide, pulse ring, and HUD lock. One file, no dependencies, defines <kinetix-toggle>.",
+      "categories": ["switch", "toggle", "ui", "motion"],
+      "files": [{ "path": "toggle/toggle.js", "type": "registry:file", "target": "~/public/kinetix-ui/toggle.js" }],
+      "docs": "Load /kinetix-ui/toggle.js with a plain script tag, then use <kinetix-toggle label=\"Notifications\"></kinetix-toggle>. Read el.checked and listen for change."
+    },
+    {
+      "name": "slider",
+      "type": "registry:file",
+      "title": "Kinetix Slider",
+      "description": "Form-associated range slider with spring thumb, tabular-nums readout pill, and arc trace on fast release. One file, no dependencies, defines <kinetix-slider>.",
+      "categories": ["slider", "input", "ui", "motion"],
+      "files": [{ "path": "slider/slider.js", "type": "registry:file", "target": "~/public/kinetix-ui/slider.js" }],
+      "docs": "Load /kinetix-ui/slider.js with a plain script tag, then use <kinetix-slider value=\"30\" label=\"Volume\"></kinetix-slider>. Read el.value; fires input and change."
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:file",
+      "title": "Kinetix Checkbox",
+      "description": "20x20px form-associated checkbox with spring pop, pulse ring, and HUD lock. One file, no dependencies, defines <kinetix-checkbox>.",
+      "categories": ["checkbox", "input", "ui", "motion"],
+      "files": [{ "path": "checkbox/checkbox.js", "type": "registry:file", "target": "~/public/kinetix-ui/checkbox.js" }],
+      "docs": "Load /kinetix-ui/checkbox.js with a plain script tag, then use <kinetix-checkbox>Remember me</kinetix-checkbox>. Read el.checked and listen for change."
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "Kinetix Radio",
+      "description": "20x20px form-associated radio group with spring core dot, pulse ring, and arc trace. One file, no dependencies, defines <kinetix-radio>.",
+      "categories": ["radio", "input", "ui", "motion"],
+      "files": [{ "path": "radio/radio.js", "type": "registry:file", "target": "~/public/kinetix-ui/radio.js" }],
+      "docs": "Load /kinetix-ui/radio.js with a plain script tag, then use <kinetix-radio label=\"Plan\"><option value=\"a\" selected>Option A</option></kinetix-radio>."
+    },
+    {
+      "name": "input",
+      "type": "registry:file",
+      "title": "Kinetix Input",
+      "description": "40px form-associated text field with spring focus feedback and HUD lock. One file, no dependencies, defines <kinetix-input>.",
+      "categories": ["input", "text", "ui", "motion"],
+      "files": [{ "path": "input/input.js", "type": "registry:file", "target": "~/public/kinetix-ui/input.js" }],
+      "docs": "Load /kinetix-ui/input.js with a plain script tag, then use <kinetix-input label=\"Name\" placeholder=\"Type something\"></kinetix-input>."
+    },
+    {
+      "name": "tabs",
+      "type": "registry:file",
+      "title": "Kinetix Tabs",
+      "description": "Segmented tab bar with spring indicator and HUD lock on land. One file, no dependencies, defines <kinetix-tabs>.",
+      "categories": ["tabs", "navigation", "ui", "motion"],
+      "files": [{ "path": "tabs/tabs.js", "type": "registry:file", "target": "~/public/kinetix-ui/tabs.js" }],
+      "docs": "Load /kinetix-ui/tabs.js with a plain script tag, then use <kinetix-tabs label=\"Sections\"><option>Home</option><option>Profile</option></kinetix-tabs>."
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "Kinetix Progress",
+      "description": "14px telemetry progress bar with tick ruler, scan head, and HUD lock completion. One file, no dependencies, defines <kinetix-progress>.",
+      "categories": ["progress", "loading", "ui", "motion"],
+      "files": [{ "path": "progress/progress.js", "type": "registry:file", "target": "~/public/kinetix-ui/progress.js" }],
+      "docs": "Load /kinetix-ui/progress.js with a plain script tag, then use <kinetix-progress label=\"Loading\"></kinetix-progress> and call el.set(n). Fires kinetix:done."
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "Kinetix Rating",
+      "description": "Form-associated 5-star rating with spring pop, pulse ring, and HUD lock at five. One file, no dependencies, defines <kinetix-rating>.",
+      "categories": ["rating", "input", "ui", "motion"],
+      "files": [{ "path": "rating/rating.js", "type": "registry:file", "target": "~/public/kinetix-ui/rating.js" }],
+      "docs": "Load /kinetix-ui/rating.js with a plain script tag, then use <kinetix-rating label=\"Rating\"></kinetix-rating>. Read el.value (0-5) and listen for change."
+    },
+    {
+      "name": "toast",
+      "type": "registry:file",
+      "title": "Kinetix Toast",
+      "description": "Spring slide-in notification with HUD lock and icon glint. One file, no dependencies, defines <kinetix-toast>.",
+      "categories": ["toast", "notification", "ui", "motion"],
+      "files": [{ "path": "toast/toast.js", "type": "registry:file", "target": "~/public/kinetix-ui/toast.js" }],
+      "docs": "Load /kinetix-ui/toast.js with a plain script tag, place <kinetix-toast></kinetix-toast>, and call el.show(\"Saved\")."
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:file",
+      "title": "Kinetix Tooltip",
+      "description": "Help trigger whose hint springs out with hard-offset shadow and HUD lock. One file, no dependencies, defines <kinetix-tooltip>.",
+      "categories": ["tooltip", "help", "ui", "motion"],
+      "files": [{ "path": "tooltip/tooltip.js", "type": "registry:file", "target": "~/public/kinetix-ui/tooltip.js" }],
+      "docs": "Load /kinetix-ui/tooltip.js with a plain script tag, then use <kinetix-tooltip text=\"Helpful hint!\"></kinetix-tooltip>."
+    },
+    {
+      "name": "robot",
+      "type": "registry:file",
+      "title": "Kinetix Robot",
+      "description": "Interactive multi-part SVG mascot with 1:1 drag-and-release velocity handoff, OLED boot, and 4 shells. One file, no dependencies, defines <kinetix-robot>.",
+      "categories": ["mascot", "svg", "ui", "motion"],
+      "files": [{ "path": "robot/robot.js", "type": "registry:file", "target": "~/public/kinetix-ui/robot.js" }],
+      "docs": "Load /kinetix-ui/robot.js with a plain script tag, then use <kinetix-robot state=\"idle\" shell=\"titanium\"></kinetix-robot>."
+    },
+    {
+      "name": "gauge",
+      "type": "registry:file",
+      "title": "Kinetix Gauge",
+      "description": "Radial telemetry meter with spring needle, threshold alerts (warn/crit), and HUD lock. One file, no dependencies, defines <kinetix-gauge>.",
+      "categories": ["gauge", "telemetry", "ui", "motion"],
+      "files": [{ "path": "gauge/gauge.js", "type": "registry:file", "target": "~/public/kinetix-ui/gauge.js" }],
+      "docs": "Load /kinetix-ui/gauge.js with a plain script tag, then use <kinetix-gauge value=\"64\" label=\"CPU Load\"></kinetix-gauge>. Fires kinetix:threshold and kinetix:ping."
+    },
+    {
+      "name": "badge",
+      "type": "registry:file",
+      "title": "Kinetix Badge",
+      "description": "Live status pill (online, sync, warn, error, offline) with radar ping and HUD lock. One file, no dependencies, defines <kinetix-badge>.",
+      "categories": ["badge", "status", "ui", "motion"],
+      "files": [{ "path": "badge/badge.js", "type": "registry:file", "target": "~/public/kinetix-ui/badge.js" }],
+      "docs": "Load /kinetix-ui/badge.js with a plain script tag, then use <kinetix-badge status=\"online\" pulse>Cluster Healthy</kinetix-badge>. Fires kinetix:status."
+    },
+    {
+      "name": "drawer",
+      "type": "registry:file",
+      "title": "Kinetix Drawer",
+      "description": "Slide-over drawer (right/bottom) with spring slide and 1:1 swipe-to-dismiss velocity handoff. One file, no dependencies, defines <kinetix-drawer>.",
+      "categories": ["drawer", "sheet", "ui", "motion"],
+      "files": [{ "path": "drawer/drawer.js", "type": "registry:file", "target": "~/public/kinetix-ui/drawer.js" }],
+      "docs": "Load /kinetix-ui/drawer.js with a plain script tag, then use <kinetix-drawer title=\"Inspector\">...</kinetix-drawer> and call el.show()."
+    },
+    {
+      "name": "terminal",
+      "type": "registry:file",
+      "title": "Kinetix Terminal",
+      "description": "Command and log block with HUD lock and copy glint. One file, no dependencies, defines <kinetix-terminal>.",
+      "categories": ["terminal", "code", "ui", "motion"],
+      "files": [{ "path": "terminal/terminal.js", "type": "registry:file", "target": "~/public/kinetix-ui/terminal.js" }],
+      "docs": "Load /kinetix-ui/terminal.js with a plain script tag, then use <kinetix-terminal title=\"Deployment Log\">...</kinetix-terminal>. Fires kinetix:copy."
+    },
+    {
+      "name": "dialog",
+      "type": "registry:file",
+      "title": "Kinetix Dialog",
+      "description": "Modal and alert dialog (alert mode) with spring scale-in, HUD lock, and focus trap. One file, no dependencies, defines <kinetix-dialog>.",
+      "categories": ["dialog", "alert-dialog", "modal", "ui", "motion"],
+      "files": [{ "path": "dialog/dialog.js", "type": "registry:file", "target": "~/public/kinetix-ui/dialog.js" }],
+      "docs": "Load /kinetix-ui/dialog.js with a plain script tag, then use <kinetix-dialog title=\"...\">...</kinetix-dialog> and call el.show()."
+    },
+    {
+      "name": "select",
+      "type": "registry:file",
+      "title": "Kinetix Select",
+      "description": "Form-associated dropdown with spring menu, optgroup, keyboard nav, and HUD lock. One file, no dependencies, defines <kinetix-select>.",
+      "categories": ["select", "input", "ui", "motion"],
+      "files": [{ "path": "select/select.js", "type": "registry:file", "target": "~/public/kinetix-ui/select.js" }],
+      "docs": "Load /kinetix-ui/select.js with a plain script tag, then use <kinetix-select name=\"region\"><option value=\"eu\">EU-West</option></kinetix-select>."
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:file",
+      "title": "Kinetix Dropdown Menu",
+      "description": "Action menu with checkbox/radio items, shortcuts, destructive variant, and HUD lock. One file, no dependencies, defines <kinetix-dropdown-menu>.",
+      "categories": ["dropdown-menu", "menu", "ui", "motion"],
+      "files": [{ "path": "dropdown-menu/dropdown-menu.js", "type": "registry:file", "target": "~/public/kinetix-ui/dropdown-menu.js" }],
+      "docs": "Load /kinetix-ui/dropdown-menu.js with a plain script tag, then use <kinetix-dropdown-menu label=\"Actions\">...</kinetix-dropdown-menu>. Fires kinetix:select."
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "Kinetix Accordion",
+      "description": "Collapsible sections with interruptible spring height, keyboard nav, and HUD lock. One file, no dependencies, defines <kinetix-accordion>.",
+      "categories": ["accordion", "disclosure", "ui", "motion"],
+      "files": [{ "path": "accordion/accordion.js", "type": "registry:file", "target": "~/public/kinetix-ui/accordion.js" }],
+      "docs": "Load /kinetix-ui/accordion.js with a plain script tag, then use <kinetix-accordion><details open><summary>Title</summary><p>Body</p></details></kinetix-accordion>."
+    },
+    {
+      "name": "popover",
+      "type": "registry:file",
+      "title": "Kinetix Popover",
+      "description": "Floating panel with origin-aware spring entrance, focus management, and HUD lock. One file, no dependencies, defines <kinetix-popover>.",
+      "categories": ["popover", "overlay", "ui", "motion"],
+      "files": [{ "path": "popover/popover.js", "type": "registry:file", "target": "~/public/kinetix-ui/popover.js" }],
+      "docs": "Load /kinetix-ui/popover.js with a plain script tag, then use <kinetix-popover label=\"Configure\" title=\"...\">...</kinetix-popover>. Fires kinetix:open and kinetix:close."
+    },
+    {
+      "name": "command",
+      "type": "registry:file",
+      "title": "Kinetix Command",
+      "description": "Searchable command palette (inline or dialog mode) with instant filtering, keyboard nav, and HUD lock. One file, no dependencies, defines <kinetix-command>.",
+      "categories": ["command", "search", "ui", "motion"],
+      "files": [{ "path": "command/command.js", "type": "registry:file", "target": "~/public/kinetix-ui/command.js" }],
+      "docs": "Load /kinetix-ui/command.js with a plain script tag, then use <kinetix-command placeholder=\"Search...\">...</kinetix-command>. Add dialog attribute for modal mode. Fires kinetix:select."
+    },
+    {
+      "name": "combobox",
+      "type": "registry:file",
+      "title": "Kinetix Combobox",
+      "description": "Searchable select (single or multiple chips) with form association, keyboard nav, and HUD lock. One file, no dependencies, defines <kinetix-combobox>.",
+      "categories": ["combobox", "form", "ui", "motion"],
+      "files": [{ "path": "combobox/combobox.js", "type": "registry:file", "target": "~/public/kinetix-ui/combobox.js" }],
+      "docs": "Load /kinetix-ui/combobox.js with a plain script tag, then use <kinetix-combobox name=\"framework\"><option value=\"next\">Next.js</option></kinetix-combobox>. Add multiple for chips."
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:file",
+      "title": "Kinetix Context Menu",
+      "description": "Right-click action menu anchored at pointer coordinates with checkbox/radio items and HUD lock. One file, no dependencies, defines <kinetix-context-menu>.",
+      "categories": ["context-menu", "menu", "ui", "motion"],
+      "files": [{ "path": "context-menu/context-menu.js", "type": "registry:file", "target": "~/public/kinetix-ui/context-menu.js" }],
+      "docs": "Load /kinetix-ui/context-menu.js with a plain script tag, then use <kinetix-context-menu><div slot=\"trigger\">...</div><option value=\"inspect\">Inspect</option></kinetix-context-menu>. Fires kinetix:select."
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:file",
+      "title": "Kinetix Hover Card",
+      "description": "Rich preview card on hover/focus with intent delays and HUD lock. One file, no dependencies, defines <kinetix-hover-card>.",
+      "categories": ["hover-card", "overlay", "ui", "motion"],
+      "files": [{ "path": "hover-card/hover-card.js", "type": "registry:file", "target": "~/public/kinetix-ui/hover-card.js" }],
+      "docs": "Load /kinetix-ui/hover-card.js with a plain script tag, then use <kinetix-hover-card label=\"@handle\"><div>Preview</div></kinetix-hover-card>. Fires kinetix:open and kinetix:close."
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:file",
+      "title": "Kinetix Collapsible",
+      "description": "Single disclosure container with interruptible spring height and HUD lock. One file, no dependencies, defines <kinetix-collapsible>.",
+      "categories": ["collapsible", "disclosure", "ui", "motion"],
+      "files": [{ "path": "collapsible/collapsible.js", "type": "registry:file", "target": "~/public/kinetix-ui/collapsible.js" }],
+      "docs": "Load /kinetix-ui/collapsible.js with a plain script tag, then use <kinetix-collapsible label=\"Details\"><div>Body</div></kinetix-collapsible>. Fires kinetix:change."
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:file",
+      "title": "Kinetix Toggle Group",
+      "description": "Single or multi-select segmented toggle buttons with form association and HUD lock. One file, no dependencies, defines <kinetix-toggle-group>.",
+      "categories": ["toggle-group", "form", "ui", "motion"],
+      "files": [{ "path": "toggle-group/toggle-group.js", "type": "registry:file", "target": "~/public/kinetix-ui/toggle-group.js" }],
+      "docs": "Load /kinetix-ui/toggle-group.js with a plain script tag, then use <kinetix-toggle-group type=\"multiple\" name=\"format\"><option value=\"bold\">B</option></kinetix-toggle-group>."
+    },
+    {
+      "name": "textarea",
+      "type": "registry:file",
+      "title": "Kinetix Textarea",
+      "description": "Multi-line text field with autoresize, character counter, and HUD lock. One file, no dependencies, defines <kinetix-textarea>.",
+      "categories": ["textarea", "form", "ui", "motion"],
+      "files": [{ "path": "textarea/textarea.js", "type": "registry:file", "target": "~/public/kinetix-ui/textarea.js" }],
+      "docs": "Load /kinetix-ui/textarea.js with a plain script tag, then use <kinetix-textarea name=\"notes\" autoresize maxlength=\"200\"></kinetix-textarea>."
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:file",
+      "title": "Kinetix Input OTP",
+      "description": "Grouped one-time passcode input with paste support, spring slot pop, and completion glint. One file, no dependencies, defines <kinetix-input-otp>.",
+      "categories": ["input-otp", "form", "ui", "motion"],
+      "files": [{ "path": "input-otp/input-otp.js", "type": "registry:file", "target": "~/public/kinetix-ui/input-otp.js" }],
+      "docs": "Load /kinetix-ui/input-otp.js with a plain script tag, then use <kinetix-input-otp name=\"otp\" length=\"6\" groups=\"3,3\"></kinetix-input-otp>. Fires kinetix:complete."
+    },
+    {
+      "name": "pagination",
+      "type": "registry:file",
+      "title": "Kinetix Pagination",
+      "description": "Accessible page navigation with sliding spring indicator, smart ellipsis, and HUD lock. One file, no dependencies, defines <kinetix-pagination>.",
+      "categories": ["pagination", "navigation", "ui", "motion"],
+      "files": [{ "path": "pagination/pagination.js", "type": "registry:file", "target": "~/public/kinetix-ui/pagination.js" }],
+      "docs": "Load /kinetix-ui/pagination.js with a plain script tag, then use <kinetix-pagination total=\"10\" page=\"3\"></kinetix-pagination>. Fires change and kinetix:change."
+    },
+    {
+      "name": "spinner",
+      "type": "registry:file",
+      "title": "Kinetix Spinner",
+      "description": "Clock-synced telemetry loading indicator with ring, orbit, bars, and completion morph. One file, no dependencies, defines <kinetix-spinner>.",
+      "categories": ["spinner", "feedback", "ui", "motion"],
+      "files": [{ "path": "spinner/spinner.js", "type": "registry:file", "target": "~/public/kinetix-ui/spinner.js" }],
+      "docs": "Load /kinetix-ui/spinner.js with a plain script tag, then use <kinetix-spinner size=\"md\" variant=\"ring\"></kinetix-spinner>. Call el.complete() to morph to check."
+    },
+    {
+      "name": "carousel",
+      "type": "registry:file",
+      "title": "Kinetix Carousel",
+      "description": "Spring-driven slide carousel with 1:1 pointer drag, velocity handoff, and HUD lock. One file, no dependencies, defines <kinetix-carousel>.",
+      "categories": ["carousel", "layout", "ui", "motion"],
+      "files": [{ "path": "carousel/carousel.js", "type": "registry:file", "target": "~/public/kinetix-ui/carousel.js" }],
+      "docs": "Load /kinetix-ui/carousel.js with a plain script tag, then put slide elements inside <kinetix-carousel>. Fires change and kinetix:change."
+    },
+    {
+      "name": "calendar",
+      "type": "registry:file",
+      "title": "Kinetix Calendar",
+      "description": "Accessible date and range picker with spring month slide, keyboard grid nav, and HUD lock. One file, no dependencies, defines <kinetix-calendar>.",
+      "categories": ["calendar", "date", "form", "ui", "motion"],
+      "files": [{ "path": "calendar/calendar.js", "type": "registry:file", "target": "~/public/kinetix-ui/calendar.js" }],
+      "docs": "Load /kinetix-ui/calendar.js with a plain script tag, then use <kinetix-calendar name=\"date\" value=\"2026-11-27\"></kinetix-calendar>. Supports mode=\"range\"."
+    },
+    {
+      "name": "menubar",
+      "type": "registry:file",
+      "title": "Kinetix Menubar",
+      "description": "Desktop-grade horizontal menu bar with hover-switch, checkbox/radio items, and HUD lock. One file, no dependencies, defines <kinetix-menubar>.",
+      "categories": ["menubar", "menu", "navigation", "ui", "motion"],
+      "files": [{ "path": "menubar/menubar.js", "type": "registry:file", "target": "~/public/kinetix-ui/menubar.js" }],
+      "docs": "Load /kinetix-ui/menubar.js with a plain script tag, then nest <menu label=\"File\"><option value=\"new\">New</option></menu> inside <kinetix-menubar>. Fires kinetix:select."
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:file",
+      "title": "Kinetix Navigation Menu",
+      "description": "Site navigation bar with shared morphing spring viewport, hover intent, and HUD lock. One file, no dependencies, defines <kinetix-navigation-menu>.",
+      "categories": ["navigation-menu", "navigation", "ui", "motion"],
+      "files": [{ "path": "navigation-menu/navigation-menu.js", "type": "registry:file", "target": "~/public/kinetix-ui/navigation-menu.js" }],
+      "docs": "Load /kinetix-ui/navigation-menu.js with a plain script tag, then nest <div data-nav=\"Components\"><a href=\"#btn\">Button</a></div> inside <kinetix-navigation-menu>."
+    },
+    {
+      "name": "resizable",
+      "type": "registry:file",
+      "title": "Kinetix Resizable",
+      "description": "Split panel group with 1:1 drag handles, keyboard resize, double-click spring reset, and HUD lock. One file, no dependencies, defines <kinetix-resizable>.",
+      "categories": ["resizable", "layout", "ui", "motion"],
+      "files": [{ "path": "resizable/resizable.js", "type": "registry:file", "target": "~/public/kinetix-ui/resizable.js" }],
+      "docs": "Load /kinetix-ui/resizable.js with a plain script tag, then put <div data-panel data-size=\"40\">...</div> children inside <kinetix-resizable>. Fires kinetix:resize."
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:file",
+      "title": "Kinetix Sidebar",
+      "description": "Collapsible app navigation shell with spring icon rail, mobile drawer fallback, and HUD lock. One file, no dependencies, defines <kinetix-sidebar>.",
+      "categories": ["sidebar", "navigation", "layout", "ui", "motion"],
+      "files": [{ "path": "sidebar/sidebar.js", "type": "registry:file", "target": "~/public/kinetix-ui/sidebar.js" }],
+      "docs": "Load /kinetix-ui/sidebar.js with a plain script tag, then nest <menu label=\"Platform\"><option value=\"overview\" icon=\"grid\">Overview</option></menu> and main content inside <kinetix-sidebar>."
+    },
+    {
+      "name": "primitives",
+      "type": "registry:file",
+      "title": "Kinetix Static Primitives",
+      "description": "Zero-JS CSS classes (.kx-card, .kx-table, .kx-separator, .kx-alert, .kx-avatar, .kx-breadcrumb, .kx-skeleton, .kx-kbd, .kx-label, .kx-aspect-ratio, .kx-empty, .kx-field, .kx-button-group, .kx-input-group, .kx-item, .kx-native-select, .kx-scroll-area) sharing --kx-* tokens with RTL logical properties.",
+      "categories": ["css", "layout", "card", "table", "alert", "avatar", "field", "button-group", "input-group", "item", "native-select", "scroll-area"],
+      "files": [{ "path": "primitives.css", "type": "registry:file", "target": "~/public/kinetix-ui/primitives.css" }],
+      "docs": "Load /kinetix-ui/primitives.css with <link rel=\"stylesheet\" href=\"/kinetix-ui/primitives.css\"> and use .kx-* classes alongside <kinetix-*> Web Components."
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:file",
+      "title": "Kinetix Date Picker",
+      "description": "Form-associated popover date and range picker with Intl formatting, spring calendar, and HUD lock. One file, no dependencies, defines <kinetix-date-picker>.",
+      "categories": ["date-picker", "calendar", "date", "form", "ui", "motion"],
+      "files": [{ "path": "date-picker/date-picker.js", "type": "registry:file", "target": "~/public/kinetix-ui/date-picker.js" }],
+      "docs": "Load /kinetix-ui/date-picker.js with a plain script tag, then use <kinetix-date-picker name=\"date\" value=\"2026-11-27\" clearable></kinetix-date-picker>."
+    },
+    {
+      "name": "data-table",
+      "type": "registry:file",
+      "title": "Kinetix Data Table",
+      "description": "Sortable, searchable, selectable, and paginated data table built from semantic HTML or JS arrays. One file, no dependencies, defines <kinetix-data-table>.",
+      "categories": ["data-table", "table", "data", "ui"],
+      "files": [{ "path": "data-table/data-table.js", "type": "registry:file", "target": "~/public/kinetix-ui/data-table.js" }],
+      "docs": "Load /kinetix-ui/data-table.js with a plain script tag, then wrap a semantic <table> inside <kinetix-data-table searchable selectable page-size=\"4\">."
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:file",
+      "title": "Kinetix Dropzone",
+      "description": "Form-associated drag-and-drop file picker with type/size validation, spring lift, and HUD lock. One file, no dependencies, defines <kinetix-dropzone>.",
+      "categories": ["dropzone", "file", "upload", "form", "ui", "motion"],
+      "files": [{ "path": "dropzone/dropzone.js", "type": "registry:file", "target": "~/public/kinetix-ui/dropzone.js" }],
+      "docs": "Load /kinetix-ui/dropzone.js with a plain script tag, then use <kinetix-dropzone name=\"files\" accept=\".png,.jpg,.svg\" multiple></kinetix-dropzone>."
+    }
+  ]
+}
