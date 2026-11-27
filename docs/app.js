@@ -227,6 +227,15 @@
       </section>
 
       ${dirHtml}
+
+      <section class="doc-section" id="sec-architecture" data-toc="Architecture & Credits">
+        <h2 class="doc-h2">Architecture &amp; Credits</h2>
+        ${renderApiTable(['Layer', 'Implementation'], [
+          ['Runtime & Engine', 'Custom Vanilla Web Components (Custom Elements v1, Shadow DOM, ElementInternals) + custom Spring physics & Canvas 2D HUD engine (core.js) + zero-JS CSS (primitives.css). Zero React, Radix UI, or Tailwind dependencies.'],
+          ['API & Proportions', 'Component taxonomy, sizing (40px height, 14px text, 8px radius), WAI-ARIA keyboard contracts, and registry.json schema follow shadcn/ui conventions without bundling React or Radix.'],
+          ['Origin', 'Core spring/canvas architecture (core.js, tools/) and the initial 11 controls were adapted from finktheartist/sakuga-vfx (MIT), then re-engineered and expanded into Kinetix UI with 29 additional components, primitives.css, robot, theming API, and this documentation browser.'],
+        ])}
+      </section>
     `;
   }
 

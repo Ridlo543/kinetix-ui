@@ -155,6 +155,12 @@ For agents, [llms.txt](llms.txt) lists every file and what it is. In the gallery
 - **Effects behind a control are drawn inside it** (the button's and the progress bar's bursts, the five-star burst) and are cut off by a parent with `overflow: hidden`.
 - **Reduced motion** turns every effect off; the springs and the state changes stay.
 
+## Architecture & Credits
+
+- **Runtime & Engine:** Built from scratch on **Vanilla Web Components** (`Custom Elements v1`, `Shadow DOM`, `ElementInternals`), a custom `Spring` physics + Canvas 2D HUD engine (`core.js`), and zero-JS CSS (`primitives.css`). Zero React, Radix UI, or Tailwind CSS runtime dependencies.
+- **API & Proportion Reference:** Component taxonomy, proportions (`40px` control height, `14px` text, `8px` radius), WAI-ARIA keyboard contracts, and `registry.json` schema follow [shadcn/ui](https://ui.shadcn.com) conventions without bundling React or Radix.
+- **Origin:** Core spring/canvas architecture (`core.js`, `tools/`) and the initial 11 controls were adapted from [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) (MIT), then re-engineered and expanded into Kinetix UI with 29 additional components, `primitives.css`, `robot`, theming API, and the documentation browser.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
