@@ -33,15 +33,31 @@ class KinetixTabs extends fx.Base {
     if (quiet) { this.sx.x = this.sx.to; this.sw.x = this.sw.to; this.sx.v = 0; } else { this.pending = true; this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail: { index: i, value: t.dataset.value, label: t.textContent } })); }
   }
   setup() {
-    this.ind = this.$('.ind'); this.tabs = this.$$('button[role=tab]');
     this.sx = new Spring(0, 340, 24); this.sw = new Spring(10, 340, 26); this.up = new Spring(0, 420, 16); this.pending = false; this.dir = 1;
+    this.bindTabs();
+    this._ro = new ResizeObserver(() => this.go(this.selected, true));
+    this._ro.observe(this.$('.tabs'));
+    this._mo = new MutationObserver(() => this.rebuild());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['value', 'selected'] });
+  }
+  bindTabs() {
+    this.ind = this.$('.ind'); this.tabs = this.$$('button[role=tab]');
     this.tabs.forEach((t, i) => {
       t.addEventListener('click', () => this.go(i));
       t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); const n = Math.abs(d) > 1 ? (d < 0 ? 0 : this.tabs.length - 1) : (i + d + this.tabs.length) % this.tabs.length; this.go(n); this.tabs[n].focus(); });
     });
     this.go(+(this.getAttribute('selected') || 0), true);
-    new ResizeObserver(() => this.go(this.selected, true)).observe(this.$('.tabs'));
   }
+  rebuild() {
+    const prev = this.selected;
+    this._ro?.disconnect();
+    const style = this.root.querySelector('style')?.outerHTML || '';
+    this.root.innerHTML = style + this.render();
+    this.bindTabs();
+    if (prev >= 0 && prev < this.tabs.length) this.go(prev, true);
+    this._ro?.observe(this.$('.tabs'));
+  }
+  disconnectedCallback() { super.disconnectedCallback(); this._ro?.disconnect(); this._mo?.disconnect(); }
   frame(dt) {
     const sx = this.sx, x = sx.step(dt), w = this.sw.step(dt) + Math.min(24, Math.abs(sx.v) * 0.035);
     this.ind.style.transform = `translateX(${x - (sx.v < 0 ? 0 : w - this.sw.x)}px)`; this.ind.style.width = w + 'px';
@@ -60,7 +76,7 @@ fx.define('kinetix-tabs', KinetixTabs);
 // sets window.KinetixFX and the others use it. Edit this file, then run `node tools/build.mjs` to stamp it into the components.
 (() => {
 'use strict';
-if (window.KinetixFX) return;
+if (typeof window === 'undefined' || typeof customElements === 'undefined' || window.KinetixFX) return;
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -309,5 +325,5 @@ syncTheme();
 new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-kx-fx', 'style'] });
 })();
 // <<< kinetix core
-component(window.KinetixFX);
+if (typeof window !== 'undefined' && window.KinetixFX) component(window.KinetixFX);
 })();

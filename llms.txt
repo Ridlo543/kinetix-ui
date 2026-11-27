@@ -52,6 +52,13 @@ Tokens are zero-specificity `--kx-*` CSS variables (colors, `--kx-danger`/`--kx-
 
 - [primitives.css](primitives.css): Zero-JS CSS classes sharing `--kx-*` tokens (Light Titanium + `html.dark` Dark Telemetry + RTL logical properties) for 17 static primitives: `.kx-card`, `.kx-table-wrap`/`.kx-table`, `.kx-separator`, `.kx-alert`, `.kx-avatar`, `.kx-breadcrumb`, `.kx-skeleton`, `.kx-kbd`, `.kx-label`, `.kx-aspect-ratio`, `.kx-empty`, `.kx-field`, `.kx-button-group`, `.kx-input-group`, `.kx-item`, `.kx-native-select`, and `.kx-scroll-area`. Live demo at [primitives/](primitives/).
 
+
+## TypeScript & Framework Wrappers
+
+- [types/kinetix.d.ts](types/kinetix.d.ts): Strict DOM element interfaces, CustomEvent payloads, `KinetixFXApi`, and `HTMLElementTagNameMap` for all 40 `<kinetix-*>` elements.
+- [types/react.d.ts](types/react.d.ts): React 18 & 19 `JSX.IntrinsicElements` augmentation for raw `<kinetix-*>` tags.
+- [types/vue.d.ts](types/vue.d.ts): Vue 3 / Nuxt `GlobalComponents` augmentation.
+- [react/index.js](react/index.js) & [react/index.d.ts](react/index.d.ts): Zero-build ESM React 18/19 wrapper (`'use client'`, `forwardRef`, upgrade-safe property sync, `kinetix:*` event bridging, `loadKinetix()`, `useKinetixEvent()`).
 ## The skill
 
 - [kinetix-ui skill](skills/kinetix-ui/SKILL.md): the workflow and rules these were made by.

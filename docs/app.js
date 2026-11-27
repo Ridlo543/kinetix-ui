@@ -77,6 +77,7 @@
     const guides = [
       { route: 'overview', label: 'Introduction' },
       { route: 'installation', label: 'Installation' },
+      { route: 'frameworks', label: 'Frameworks & TypeScript' },
       { route: 'theming', label: 'Theming & Tokens' },
       { route: 'primitives', label: 'Static Primitives', badge: '17' },
       { route: 'agents', label: 'Agent & LLM Guide' },
@@ -549,6 +550,40 @@
     `;
   }
 
+  function renderFrameworksPage() {
+    return `
+      <nav class="kx-breadcrumb" aria-label="Breadcrumb">
+        <ol class="kx-breadcrumb-list">
+          <li class="kx-breadcrumb-item"><a class="kx-breadcrumb-link" href="#overview">Docs</a></li>
+          <li class="kx-breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="kx-breadcrumb-item"><span class="kx-breadcrumb-page" aria-current="page">Frameworks &amp; TypeScript</span></li>
+        </ol>
+      </nav>
+      <header class="doc-head">
+        <h1 class="doc-title">Frameworks &amp; TypeScript</h1>
+        <p class="doc-lede">First-class integration for React 18/19, Next.js App Router, Vue 3, Nuxt, Laravel (Blade + Inertia Vue), Ruby on Rails, and static HTML.</p>
+      </header>
+
+      <section class="doc-section" id="sec-react" data-toc="React & Next.js">
+        <h2 class="doc-h2">React 18/19 &amp; Next.js App Router</h2>
+        <p class="doc-p">Use <code translate="no">react/index.js</code> (<code translate="no">'use client'</code>, <code translate="no">forwardRef</code>, upgrade-safe property sync, and <code translate="no">kinetix:*</code> event bridging) alongside <code translate="no">react/index.d.ts</code> and <code translate="no">types/kinetix.d.ts</code>. All 40 component scripts also guard <code translate="no">typeof window !== 'undefined'</code> for SSR safety.</p>
+        ${renderCodeBlock(`'use client';\nimport { useEffect, useRef } from 'react';\nimport {\n  KinetixButton,\n  KinetixDataTable,\n  loadKinetix,\n  type KinetixButtonElement,\n} from '@/kinetix-ui/react';\n\nexport function DeployPanel() {\n  const btnRef = useRef<KinetixButtonElement>(null);\n\n  useEffect(() => {\n    loadKinetix(['button', 'data-table'], '/kinetix-ui');\n  }, []);\n\n  return (\n    <>\n      <KinetixButton ref={btnRef} variant="primary" onClick={() => btnRef.current?.done()}>\n        Deploy\n      </KinetixButton>\n      <KinetixDataTable\n        searchable\n        columns={[{ key: 'node', label: 'Node', sortable: true }]}\n        data={[{ node: 'edge-01' }]}\n        onKinetixSort={(e) => console.log(e.detail.key, e.detail.direction)}\n      />\n    </>\n  );\n}`, 'TSX (Next.js / React)', true)}
+      </section>
+
+      <section class="doc-section" id="sec-vue" data-toc="Vue 3 & Nuxt">
+        <h2 class="doc-h2">Vue 3, Nuxt &amp; Laravel Inertia Vue</h2>
+        <p class="doc-p">Vue 3 binds properties, arrays, and <code translate="no">kinetix:*</code> events natively. Configure <code translate="no">isCustomElement</code> in Vite/Nuxt and import <code translate="no">types/vue.d.ts</code> for Volar autocomplete.</p>
+        ${renderCodeBlock(`// vite.config.ts or nuxt.config.ts\nvue: {\n  template: {\n    compilerOptions: {\n      isCustomElement: (tag) => tag.startsWith('kinetix-'),\n    },\n  },\n}\n\n// In a Vue SFC (<script setup lang="ts">)\nimport '/kinetix-ui/select.js';\nimport '/kinetix-ui/data-table.js';\n// <kinetix-data-table :columns="cols" :data="rows" @kinetix:sort="onSort" />`, 'TypeScript / Vue', true)}
+      </section>
+
+      <section class="doc-section" id="sec-backend" data-toc="Laravel & Rails">
+        <h2 class="doc-h2">Laravel Blade, Ruby on Rails &amp; Static HTML</h2>
+        <p class="doc-p">Load <code translate="no">primitives.css</code> and any component script directly in your layout. All 14 form-associated controls submit natively inside standard <code translate="no">&lt;form&gt;</code> POST requests via <code translate="no">ElementInternals</code>.</p>
+        ${renderCodeBlock(`<link rel="stylesheet" href="/kinetix-ui/primitives.css">\n<script src="/kinetix-ui/select.js" defer></script>\n<script src="/kinetix-ui/date-picker.js" defer></script>\n\n<form method="POST" action="/deployments">\n  <kinetix-select name="region" label="Region">\n    <option value="eu-west" selected>EU-West</option>\n  </kinetix-select>\n  <kinetix-date-picker name="release" value="2026-11-27"></kinetix-date-picker>\n  <button type="submit">Submit</button>\n</form>`, 'HTML / Blade / ERB', true)}
+      </section>
+    `;
+  }
+
   function parseRoute() {
     const q = new URLSearchParams(location.search).get('c');
     if (q && COMPONENTS[q]) return `components/${q}`;
@@ -562,7 +597,7 @@
       const id = raw.slice('primitives/'.length);
       if (PRIMITIVES.some((p) => p.id === id)) return `primitives/${id}`;
     }
-    if (['overview', 'installation', 'theming', 'primitives', 'agents'].includes(raw)) return raw;
+    if (['overview', 'installation', 'frameworks', 'theming', 'primitives', 'agents'].includes(raw)) return raw;
     return 'overview';
   }
 
@@ -741,6 +776,7 @@
       const k = a.dataset.nav;
       const active = (k === 'overview' && route === 'overview') ||
         (k === 'components' && route.startsWith('components/')) ||
+        (k === 'frameworks' && route === 'frameworks') ||
         (k === 'primitives' && route.startsWith('primitives')) ||
         (k === 'theming' && route === 'theming');
       if (active) a.setAttribute('aria-current', 'page');
@@ -754,6 +790,9 @@
     } else if (route === 'installation') {
       document.title = 'Installation · Kinetix UI';
       mainEl.innerHTML = `<div class="doc-container">${renderInstallationPage()}</div>`;
+    } else if (route === 'frameworks') {
+      document.title = 'Frameworks & TypeScript · Kinetix UI';
+      mainEl.innerHTML = `<div class="doc-container">${renderFrameworksPage()}</div>`;
     } else if (route === 'theming') {
       document.title = 'Theming & Tokens · Kinetix UI';
       mainEl.innerHTML = `<div class="doc-container">${renderThemingPage()}</div>`;
@@ -782,6 +821,7 @@
     const guideOpts = [
       ['overview', 'Introduction & Workbench', 'docs home overview'],
       ['installation', 'Installation', 'install cli script'],
+      ['frameworks', 'Frameworks & TypeScript', 'react nextjs vue nuxt laravel rails typescript dts'],
       ['theming', 'Theming & Tokens', 'theme dark css variables'],
       ['primitives', 'Static Primitives (17)', 'css card table alert'],
       ['agents', 'Agent & LLM Guide', 'llms registry skill'],

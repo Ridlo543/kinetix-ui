@@ -112,6 +112,8 @@ Each is a single file that defines an element. Install it with the shadcn CLI, w
 npx shadcn add Ridlo543/kinetix-ui/button
 npx shadcn add Ridlo543/kinetix-ui/toggle
 npx shadcn add Ridlo543/kinetix-ui/select
+npx shadcn add Ridlo543/kinetix-ui/react   # React 18/19 wrapper + .d.ts
+npx shadcn add Ridlo543/kinetix-ui/types   # DOM, React JSX, and Vue .d.ts
 # ...all 40 components + primitives in registry.json
 ```
 
@@ -133,6 +135,12 @@ Each folder's README lists the attributes, properties and events. The value cont
 **How the files share.** Each file carries its own copy of the core (springs, the effects layer, base styles, about 10 KB). The first one loaded sets `window.KinetixFX` and the others reuse it, so any mix of them on a page shares one canvas and one animation loop.
 
 For agents, [llms.txt](llms.txt) lists every file and what it is. In the gallery each control has its tag snippet and a "Copy a prompt for your agent" button; the prompt points a coding agent at the real file and tells it to wire it in, not redraw it.
+
+## Frameworks & TypeScript
+
+- **React 18/19 & Next.js App Router:** Use [react/index.js](react/index.js) (`'use client'`, `forwardRef`, upgrade-safe property sync, `kinetix:*` event bridging, `loadKinetix()`, `useKinetixEvent()`) with [react/index.d.ts](react/index.d.ts) and [types/kinetix.d.ts](types/kinetix.d.ts). For raw `<kinetix-*>` JSX tags, import [types/react.d.ts](types/react.d.ts). All 40 component scripts guard `typeof window !== 'undefined'` for SSR safety.
+- **Vue 3, Nuxt & Laravel Inertia Vue:** Set `isCustomElement: (tag) => tag.startsWith('kinetix-')` in Vite/Nuxt and import [types/vue.d.ts](types/vue.d.ts) for Volar autocomplete.
+- **Laravel Blade, Ruby on Rails & Static HTML:** Load `primitives.css` and any `<name>.js` script tag; all 14 form-associated controls submit natively inside `<form>` via `ElementInternals`.
 
 ## Make your own
 

@@ -17,7 +17,7 @@ const between = (src, name, body, file) => {
 let stale = 0;
 for (const n of NAMES) {
   const file = join(root, n, n + '.js'), was = readFileSync(file, 'utf8');
-  let src = between(was, 'kinetix core', core, file);
+  let src = between(was, 'kinetix core', core, file).replace(/(\/\/ <<< kinetix core\s*)(?:if \(typeof window !== 'undefined' && window\.KinetixFX\) )?component\(window\.KinetixFX\);/, '$1if (typeof window !== \'undefined\' && window.KinetixFX) component(window.KinetixFX);');
   if (src !== was) { stale++; if (!check) writeFileSync(file, src); console.log(`${check ? 'stale' : 'wrote'} ${n}/${n}.js`); }
 }
 if (!check) copyFileSync(join(root, 'core.js'), join(root, 'skills/kinetix-ui/core.js'));

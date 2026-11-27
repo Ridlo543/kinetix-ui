@@ -371,6 +371,32 @@
       "categories": ["dropzone", "file", "upload", "form", "ui", "motion"],
       "files": [{ "path": "dropzone/dropzone.js", "type": "registry:file", "target": "~/public/kinetix-ui/dropzone.js" }],
       "docs": "Load /kinetix-ui/dropzone.js with a plain script tag, then use <kinetix-dropzone name=\"files\" accept=\".png,.jpg,.svg\" multiple></kinetix-dropzone>."
+    },
+    {
+      "name": "types",
+      "type": "registry:file",
+      "title": "Kinetix TypeScript Definitions",
+      "description": "Strict TypeScript definitions for all 40 <kinetix-*> DOM elements, CustomEvents, KinetixFX API, React 18/19 JSX, and Vue 3 GlobalComponents.",
+      "categories": ["typescript", "react", "vue", "types"],
+      "files": [
+        { "path": "types/kinetix.d.ts", "type": "registry:file", "target": "~/src/kinetix-ui/types/kinetix.d.ts" },
+        { "path": "types/react.d.ts", "type": "registry:file", "target": "~/src/kinetix-ui/types/react.d.ts" },
+        { "path": "types/vue.d.ts", "type": "registry:file", "target": "~/src/kinetix-ui/types/vue.d.ts" }
+      ],
+      "docs": "Import types/kinetix for DOM/KinetixFX types, types/react for raw <kinetix-*> JSX tags, or types/vue for Vue 3 / Nuxt GlobalComponents."
+    },
+    {
+      "name": "react",
+      "type": "registry:file",
+      "title": "Kinetix React & Next.js Wrapper",
+      "description": "Zero-build ESM React 18/19 wrapper ('use client') with forwardRef, upgrade-safe property sync, kinetix:* event bridging, loadKinetix(), and strict .d.ts types.",
+      "categories": ["react", "nextjs", "typescript", "wrapper"],
+      "files": [
+        { "path": "react/index.js", "type": "registry:file", "target": "~/src/kinetix-ui/react/index.js" },
+        { "path": "react/index.d.ts", "type": "registry:file", "target": "~/src/kinetix-ui/react/index.d.ts" },
+        { "path": "types/kinetix.d.ts", "type": "registry:file", "target": "~/src/kinetix-ui/types/kinetix.d.ts" }
+      ],
+      "docs": "Import { KinetixButton, KinetixDataTable, loadKinetix } from '@/kinetix-ui/react' in a Client Component and call loadKinetix(['button', 'data-table'], '/kinetix-ui')."
     }
   ]
 }

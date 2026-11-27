@@ -32,6 +32,11 @@ class KinetixRadio extends fx.Base {
   }
   settle(quiet) { for (const r of this.rows) { r.s.to = r.inp.checked ? 1 : 0; if (quiet) r.s.x = r.s.to; } this.internals.setFormValue(this.value || null); }
   setup() {
+    this.bindRows();
+    this._mo = new MutationObserver(() => this.rebuild());
+    this._mo.observe(this, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['value', 'selected', 'disabled'] });
+  }
+  bindRows() {
     this.rows = this.$$('label').map((l) => ({ inp: l.querySelector('input'), dot: l.querySelector('.dot'), s: new Spring(0, 520, 16) }));
     this.settle(true);
     for (const r of this.rows) r.inp.addEventListener('change', () => {
@@ -41,6 +46,14 @@ class KinetixRadio extends fx.Base {
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  rebuild() {
+    const cur = this.value;
+    const style = this.root.querySelector('style')?.outerHTML || '';
+    this.root.innerHTML = style + this.render();
+    this.bindRows();
+    if (cur) this.value = cur;
+  }
+  disconnectedCallback() { super.disconnectedCallback(); this._mo?.disconnect(); }
   frame(dt) { for (const r of this.rows) r.dot.style.setProperty('--d', Math.max(0, r.s.step(dt)).toFixed(3)); }
 }
 fx.define('kinetix-radio', KinetixRadio);
@@ -52,7 +65,7 @@ fx.define('kinetix-radio', KinetixRadio);
 // sets window.KinetixFX and the others use it. Edit this file, then run `node tools/build.mjs` to stamp it into the components.
 (() => {
 'use strict';
-if (window.KinetixFX) return;
+if (typeof window === 'undefined' || typeof customElements === 'undefined' || window.KinetixFX) return;
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -301,5 +314,5 @@ syncTheme();
 new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-kx-fx', 'style'] });
 })();
 // <<< kinetix core
-component(window.KinetixFX);
+if (typeof window !== 'undefined' && window.KinetixFX) component(window.KinetixFX);
 })();

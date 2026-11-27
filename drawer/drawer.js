@@ -165,7 +165,7 @@ fx.define('kinetix-drawer', KinetixDrawer);
 // sets window.KinetixFX and the others use it. Edit this file, then run `node tools/build.mjs` to stamp it into the components.
 (() => {
 'use strict';
-if (window.KinetixFX) return;
+if (typeof window === 'undefined' || typeof customElements === 'undefined' || window.KinetixFX) return;
 const TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -414,5 +414,5 @@ syncTheme();
 new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-kx-fx', 'style'] });
 })();
 // <<< kinetix core
-component(window.KinetixFX);
+if (typeof window !== 'undefined' && window.KinetixFX) component(window.KinetixFX);
 })();
